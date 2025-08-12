@@ -50,6 +50,8 @@ func matchLine(line []byte, pattern string) (bool, error) {
 		pattern = strings.ReplaceAll(pattern, "]", "")
 	}
 
+	fmt.Printf("pattern: %s\n", pattern)
+
 	// Uncomment this to pass the first stage
 	ok = bytes.ContainsAny(line, pattern)
 
