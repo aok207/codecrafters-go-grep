@@ -47,6 +47,7 @@ func matchLine(line []byte, pattern string) (bool, error) {
 
 	if strings.HasPrefix(pattern, "[") && strings.HasSuffix(pattern, "]") {
 		pattern = pattern[1 : len(pattern)-1]
+		fmt.Println(pattern)
 	}
 
 	// Uncomment this to pass the first stage
