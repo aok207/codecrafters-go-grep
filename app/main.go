@@ -46,8 +46,12 @@ func matchLine(line []byte, pattern string) (bool, error) {
 	pattern = strings.ReplaceAll(pattern, "\\w", "0123456789abcdefghijklmnopqrstuvwxyz_ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 
 	if strings.HasPrefix(pattern, "[") && strings.HasSuffix(pattern, "]") {
-		pattern = strings.ReplaceAll(pattern, "[", "")
-		pattern = strings.ReplaceAll(pattern, "]", "")
+		pattern = pattern[1 : len(pattern)-1]
+	}
+
+	if strings.HasPrefix(pattern, "[^") && strings.HasSuffix(pattern, "]") {
+		pattern = pattern[2 : len(pattern)-1]
+		fmt.Printf("Count: %d\n", bytes.Count(line, []byte(pattern)))
 	}
 
 	fmt.Printf("pattern: %s\n", pattern)
