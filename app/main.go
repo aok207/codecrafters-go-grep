@@ -46,16 +46,12 @@ func matchLine(line []byte, pattern string) (bool, error) {
 	pattern = strings.ReplaceAll(pattern, "\\w", "0123456789abcdefghijklmnopqrstuvwxyz_ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 
 	if strings.HasPrefix(pattern, "[") && strings.HasSuffix(pattern, "]") {
-		pattern = pattern[1 : len(pattern)-1]
-		fmt.Println(pattern)
+		pattern = strings.ReplaceAll(pattern, "[", "")
+		pattern = strings.ReplaceAll(pattern, "]", "")
 	}
 
 	// Uncomment this to pass the first stage
 	ok = bytes.ContainsAny(line, pattern)
-
-	fmt.Printf("line: %s\n", line)
-	fmt.Printf("pattern: %s\n", pattern)
-	fmt.Println(ok)
 
 	return ok, nil
 }
