@@ -50,14 +50,11 @@ func matchLine(line []byte, pattern string) (bool, error) {
 
 		for _, c := range pattern {
 			if !bytes.ContainsRune(line, c) {
-				ok = true
-				return ok, nil
+				return true, nil
 			}
-
-			ok = false
 		}
 
-		return ok, nil
+		return false
 	}
 
 	if strings.HasPrefix(pattern, "[") && strings.HasSuffix(pattern, "]") {
