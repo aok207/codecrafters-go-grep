@@ -54,7 +54,7 @@ func matchLine(line []byte, pattern string) (bool, error) {
 			}
 		}
 
-		return false
+		return false, nil
 	}
 
 	if strings.HasPrefix(pattern, "[") && strings.HasSuffix(pattern, "]") {
