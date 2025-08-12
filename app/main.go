@@ -53,5 +53,9 @@ func matchLine(line []byte, pattern string) (bool, error) {
 	// Uncomment this to pass the first stage
 	ok = bytes.ContainsAny(line, pattern)
 
+	fmt.Printf("line: %s\n", line)
+	fmt.Printf("pattern: %s\n", pattern)
+	fmt.Println(ok)
+
 	return ok, nil
 }
