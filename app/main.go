@@ -77,21 +77,27 @@ func matchHere(text []byte, pattern string) bool {
 		}
 
 		if pattern[1] == '+' || pattern[1] == '?' {
-			matchCount := 1
-			if pattern[1] == '+' && pattern[0] != text[0] {
+			c := pattern[0]
+
+			// count how many chars match the c
+			count := 0
+
+			for count < len(text) && text[count] == c {
+				count++
+			}
+
+			// handle '+' (Must have at least one)
+			if pattern[1] == '+' && count == 0 {
 				return false
 			}
 
-			for matchCount < len(text) && text[matchCount] == pattern[0] {
-				matchCount++
+			// Skip Operator (To handle edge cases like 'As+set' which is the repeated 's' after '+')
+			skip := 2
+			for skip < len(pattern) && pattern[skip] == c {
+				skip++
 			}
 
-			patternSkipCount := 2
-			for patternSkipCount < len(pattern) && pattern[0] == pattern[patternSkipCount] {
-				patternSkipCount++
-			}
-
-			return matchHere(text[matchCount:], pattern[patternSkipCount:])
+			return matchHere(text[count:], pattern[skip:])
 		}
 	}
 
