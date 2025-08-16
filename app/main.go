@@ -36,14 +36,58 @@ func main() {
 	// default exit code is 0 which means success
 }
 
+/* match: search for regexp anywhere in text */
+func match(text []byte, pattern string) bool {
+	for i := range text {
+		if matchHere(text[i:], pattern) {
+			return true
+		}
+	}
+
+	return false
+}
+
+func matchHere(text []byte, pattern string) bool {
+
+	if len(pattern) == 0 {
+		return true
+	}
+
+	if len(pattern) >= 2 {
+		if pattern[0:2] == "\\d" {
+			match := "0123456789"
+			if strings.ContainsRune(match, rune(text[0])) {
+				return matchHere(text[1:], pattern[2:])
+			}
+		}
+
+		if pattern[0:2] == "\\w" {
+			match := "0123456789abcdefghijklmnopqrstuvwxyz_ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+			if strings.ContainsRune(match, rune(text[0])) {
+				return matchHere(text[1:], pattern[2:])
+			}
+		}
+	}
+
+	if len(text) > 0 && pattern[0] == text[0] {
+		return matchHere(text[1:], pattern[1:])
+	}
+
+	return false
+}
+
 func matchLine(line []byte, pattern string) (bool, error) {
 	var ok bool
 
 	// You can use print statements as follows for debugging, they'll be visible when running tests.
 	fmt.Fprintln(os.Stderr, "Logs from your program will appear here!")
 
-	pattern = strings.ReplaceAll(pattern, "\\d", "0123456789")
-	pattern = strings.ReplaceAll(pattern, "\\w", "0123456789abcdefghijklmnopqrstuvwxyz_ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+	ok = match(line, pattern)
+
+	fmt.Printf("ok: %v\n", ok)
+	if ok {
+		return true, nil
+	}
 
 	if strings.HasPrefix(pattern, "[^") && strings.HasSuffix(pattern, "]") {
 		pattern = pattern[2 : len(pattern)-1]
@@ -60,8 +104,6 @@ func matchLine(line []byte, pattern string) (bool, error) {
 	if strings.HasPrefix(pattern, "[") && strings.HasSuffix(pattern, "]") {
 		pattern = pattern[1 : len(pattern)-1]
 	}
-
-	fmt.Printf("pattern: %s\n", pattern)
 
 	// Uncomment this to pass the first stage
 	ok = bytes.ContainsAny(line, pattern)
