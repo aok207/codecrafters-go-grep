@@ -101,7 +101,7 @@ func matchHere(text []byte, pattern string) bool {
 		}
 	}
 
-	if len(text) > 0 && pattern[0] == text[0] {
+	if len(text) > 0 && (pattern[0] == text[0] || pattern[0] == '.') {
 		return matchHere(text[1:], pattern[1:])
 	}
 
