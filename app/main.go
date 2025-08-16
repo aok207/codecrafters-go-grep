@@ -76,33 +76,41 @@ func matchHere(text []byte, pattern string) bool {
 			}
 		}
 
-		if pattern[1] == '+' || pattern[1] == '?' {
-			c := pattern[0]
+		if pattern[1] == '+' {
+			return matchRepetition(pattern[0], text, pattern[2:], true)
+		}
 
-			// count how many chars match the c
-			count := 0
-
-			for count < len(text) && text[count] == c {
-				count++
-			}
-
-			// handle '+' (Must have at least one)
-			if pattern[1] == '+' && count == 0 {
-				return false
-			}
-
-			// Skip Operator (To handle edge cases like 'As+set' which is the repeated 's' after '+')
-			skip := 2
-			for skip < len(pattern) && pattern[skip] == c {
-				skip++
-			}
-
-			return matchHere(text[count:], pattern[skip:])
+		if pattern[1] == '?' {
+			return matchRepetition(pattern[0], text, pattern[2:], false)
 		}
 	}
 
 	if len(text) > 0 && (pattern[0] == text[0] || pattern[0] == '.') {
 		return matchHere(text[1:], pattern[1:])
+	}
+
+	return false
+}
+
+func matchRepetition(c byte, text []byte, pattern string, atLeastOne bool) bool {
+
+	if atLeastOne {
+		if len(text) == 0 || (text[0] != c && c != '.') {
+			return false
+		}
+
+		text = text[1:]
+	}
+
+	for i := 0; ; i++ {
+		if matchHere(text[i:], pattern) {
+			return true
+		}
+		fmt.Println(i)
+		fmt.Println(string(text[i:]))
+		if i >= len(text) || (text[i] != c && c != '.') {
+			break
+		}
 	}
 
 	return false
