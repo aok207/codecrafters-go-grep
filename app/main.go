@@ -77,7 +77,17 @@ func matchHere(text []byte, pattern string) bool {
 		}
 
 		if pattern[1] == '+' {
-			return pattern[0] == text[0]
+			if pattern[0] != text[0] {
+				return false
+			}
+
+			matchCount := 1
+
+			for matchCount < len(text) && text[matchCount] == pattern[0] {
+				matchCount++
+			}
+
+			return matchHere(text[matchCount:], pattern[2:])
 		}
 	}
 
