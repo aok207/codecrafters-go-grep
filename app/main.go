@@ -61,6 +61,28 @@ func matchHere(text []byte, pattern string) bool {
 		return len(text) == 0
 	}
 
+	// handle |
+	if len(pattern) >= 5 && pattern[0] == '(' {
+		i := 1
+		var firstPart strings.Builder
+		var secondPart strings.Builder
+		foundPipe := false // found | character
+		for ; i < len(pattern) || pattern[i] == ')'; i++ {
+			if pattern[i] == '|' {
+				foundPipe = true
+				continue
+			}
+
+			if !foundPipe {
+				firstPart.WriteByte(pattern[i])
+			} else {
+				secondPart.WriteByte(pattern[i])
+			}
+		}
+
+		return matchHere(text, firstPart.String()) || matchHere(text, secondPart.String())
+	}
+
 	if len(pattern) >= 2 {
 		if pattern[0:2] == "\\d" {
 			match := "0123456789"
