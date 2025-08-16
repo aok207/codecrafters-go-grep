@@ -87,7 +87,12 @@ func matchHere(text []byte, pattern string) bool {
 				matchCount++
 			}
 
-			return matchHere(text[matchCount:], pattern[2:])
+			patternSkipCount := 2
+			for patternSkipCount < len(pattern) && pattern[0] == pattern[patternSkipCount] {
+				patternSkipCount++
+			}
+
+			return matchHere(text[matchCount:], pattern[patternSkipCount:])
 		}
 	}
 
