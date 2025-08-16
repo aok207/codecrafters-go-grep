@@ -82,13 +82,6 @@ func matchLine(line []byte, pattern string) (bool, error) {
 	// You can use print statements as follows for debugging, they'll be visible when running tests.
 	fmt.Fprintln(os.Stderr, "Logs from your program will appear here!")
 
-	ok = match(line, pattern)
-
-	fmt.Printf("ok: %v\n", ok)
-	if ok {
-		return true, nil
-	}
-
 	if strings.HasPrefix(pattern, "[^") && strings.HasSuffix(pattern, "]") {
 		pattern = pattern[2 : len(pattern)-1]
 
@@ -103,10 +96,11 @@ func matchLine(line []byte, pattern string) (bool, error) {
 
 	if strings.HasPrefix(pattern, "[") && strings.HasSuffix(pattern, "]") {
 		pattern = pattern[1 : len(pattern)-1]
+		return bytes.ContainsAny(line, pattern), nil
 	}
 
-	// Uncomment this to pass the first stage
-	ok = bytes.ContainsAny(line, pattern)
+	ok = match(line, pattern)
+	fmt.Printf("ok: %v\n", ok)
 
 	return ok, nil
 }
