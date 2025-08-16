@@ -76,12 +76,11 @@ func matchHere(text []byte, pattern string) bool {
 			}
 		}
 
-		if pattern[1] == '+' {
-			if pattern[0] != text[0] {
+		if pattern[1] == '+' || pattern[1] == '?' {
+			matchCount := 1
+			if pattern[1] == '+' && pattern[0] != text[0] {
 				return false
 			}
-
-			matchCount := 1
 
 			for matchCount < len(text) && text[matchCount] == pattern[0] {
 				matchCount++
