@@ -38,6 +38,10 @@ func main() {
 
 /* match: search for regexp anywhere in text */
 func match(text []byte, pattern string) bool {
+	if pattern[0] == '^' {
+		return matchHere(text, pattern[1:])
+	}
+
 	for i := range text {
 		if matchHere(text[i:], pattern) {
 			return true
