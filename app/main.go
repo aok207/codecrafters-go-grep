@@ -57,6 +57,10 @@ func matchHere(text []byte, pattern string) bool {
 		return true
 	}
 
+	if len(pattern) == 1 && pattern[0] == '$' {
+		return len(text) == 0
+	}
+
 	if len(pattern) >= 2 {
 		if pattern[0:2] == "\\d" {
 			match := "0123456789"
