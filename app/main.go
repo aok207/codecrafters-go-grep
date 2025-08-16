@@ -67,7 +67,7 @@ func matchHere(text []byte, pattern string) bool {
 		var firstPart strings.Builder
 		var secondPart strings.Builder
 		foundPipe := false // found | character
-		for ; i < len(pattern) || pattern[i] == ')'; i++ {
+		for ; i < len(pattern) && pattern[i] != ')'; i++ {
 			if pattern[i] == '|' {
 				foundPipe = true
 				continue
