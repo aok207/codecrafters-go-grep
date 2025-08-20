@@ -167,7 +167,7 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				}
 			}
 
-			if pattern[lastIdx+1] == '?' {
+			if lastIdx+1 < len(pattern) && pattern[lastIdx+1] == '?' {
 				return true, finalConsumed
 			} else {
 				return false, 0
