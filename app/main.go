@@ -115,11 +115,11 @@ func splitAlternation(expr string) []string {
 }
 
 func matchHere(text []byte, pattern string) (bool, int) {
-	// fmt.Println()
-	// fmt.Println("Inside of Match Here")
-	// fmt.Printf("text: %v\n", string(text))
-	// fmt.Printf("pattern: %v\n", pattern)
-	// fmt.Println()
+	fmt.Println()
+	fmt.Println("Inside of Match Here")
+	fmt.Printf("text: %v\n", string(text))
+	fmt.Printf("pattern: %v\n", pattern)
+	fmt.Println()
 
 	if len(pattern) == 0 {
 		return true, 0
@@ -132,16 +132,15 @@ func matchHere(text []byte, pattern string) (bool, int) {
 	if len(pattern) >= 5 && pattern[0] == '(' {
 		substr, lastIdx := bracketMatcher(pattern, 0)
 		if substr == "" || lastIdx+1 > len(pattern) {
-			// fmt.Println("matchHere returning false: empty substr or lastIdx out of range")
+			fmt.Println("matchHere returning false: empty substr or lastIdx out of range")
 			return false, 0
 		}
 
-		// fmt.Println()
-		// fmt.Printf("Pattern: %v\n", pattern)
-		// fmt.Printf("Substr: %v\n", substr)
-		// fmt.Printf("lastIdx: %v\n", lastIdx)
-		// fmt.Printf("lastIdx+2: %v\n", pattern[lastIdx+2:])
-		// fmt.Println()
+		fmt.Println()
+		fmt.Printf("Pattern: %v\n", pattern)
+		fmt.Printf("Substr: %v\n", substr)
+		fmt.Printf("lastIdx: %v\n", lastIdx)
+		fmt.Println()
 		parts := splitAlternation(substr)
 
 		if !strings.Contains(substr, "(") {
@@ -150,6 +149,13 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				matched, consumed := matchHere(text, part)
 				finalConsumed += consumed
 				if matched {
+					fmt.Printf("lastIdx: %v\n", lastIdx)
+					fmt.Printf("len: %v\n", len(pattern))
+					fmt.Printf("length: %v\n", len(pattern) < lastIdx)
+					if lastIdx+1 >= len(pattern) {
+						return true, consumed
+					}
+
 					newLastIdx := lastIdx + 1
 					if pattern[lastIdx+1] == '+' || pattern[lastIdx+1] == '?' {
 						newLastIdx++
@@ -186,13 +192,13 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				}
 			}
 		}
-		// fmt.Println("matchHere returning false: alternation failed")
+		fmt.Println("matchHere returning false: alternation failed")
 		return false, 0
 	}
 
 	if len(pattern) >= 2 && pattern[0] == '\\' {
 		if len(text) == 0 {
-			// fmt.Println("matchHere returning false: text empty for escape sequence")
+			fmt.Println("matchHere returning false: text empty for escape sequence")
 			return false, 0
 		}
 		switch pattern[1] {
@@ -212,9 +218,9 @@ func matchHere(text []byte, pattern string) (bool, int) {
 			}
 
 		}
-		// fmt.Printf("%v\n", pattern)
-		// fmt.Printf("%v\n", string(text))
-		// fmt.Println("matchHere returning false: escape sequence did not match")
+		fmt.Printf("%v\n", pattern)
+		fmt.Printf("%v\n", string(text))
+		fmt.Println("matchHere returning false: escape sequence did not match")
 		return false, 0
 	}
 
@@ -236,29 +242,29 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		return true, 0
 	}
 
-	// fmt.Println("matchHere returning false: literal/any char did not match")
+	fmt.Println("matchHere returning false: literal/any char did not match")
 	return false, 0
 }
 
 func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) (bool, int) {
-	// fmt.Println()
-	// fmt.Println("Inside of Match Repetition")
-	// fmt.Printf("text: %v\n", string(text))
-	// fmt.Printf("atom: %v\n", atom)
-	// fmt.Printf("pattern: %v\n", pattern)
-	// fmt.Printf("at least one: %v\n", atLeastOne)
-	// fmt.Println()
+	fmt.Println()
+	fmt.Println("Inside of Match Repetition")
+	fmt.Printf("text: %v\n", string(text))
+	fmt.Printf("atom: %v\n", atom)
+	fmt.Printf("pattern: %v\n", pattern)
+	fmt.Printf("at least one: %v\n", atLeastOne)
+	fmt.Println()
 
 	totalConsumed := 0
 
 	if atLeastOne {
 		if len(text) == 0 {
-			// fmt.Println("matchRepetition returning false: atLeastOne but text empty")
+			fmt.Println("matchRepetition returning false: atLeastOne but text empty")
 			return false, 0
 		}
 		matched, consumed := matchHere(text, atom)
 		if !matched || consumed == 0 {
-			// fmt.Println("matchRepetition returning false: atLeastOne failed to match atom")
+			fmt.Println("matchRepetition returning false: atLeastOne failed to match atom")
 			return false, 0
 		}
 		text = text[consumed:]
@@ -275,19 +281,19 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 	}
 
 	if totalConsumed > len(text)+totalConsumed {
-		// fmt.Println("matchRepetition returning false: safety guard triggered")
+		fmt.Println("matchRepetition returning false: safety guard triggered")
 		return false, 0
 	}
 
-	// fmt.Printf("pattern: %v\n", pattern)
-	// fmt.Printf("text: %v\n", string(text))
+	fmt.Printf("pattern: %v\n", pattern)
+	fmt.Printf("text: %v\n", string(text))
 
 	matched, consumed := matchHere(text, pattern)
 	if matched {
 		return true, totalConsumed + consumed
 	}
 
-	// fmt.Println("matchRepetition returning false: remaining pattern did not match")
+	fmt.Println("matchRepetition returning false: remaining pattern did not match")
 	return false, 0
 }
 
