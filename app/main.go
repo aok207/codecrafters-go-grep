@@ -53,17 +53,25 @@ func match(text []byte, pattern string) bool {
 	return false
 }
 
-func bracketMatcher(pattern string, startIdx int) (substr string, lastIdx int) {
+func bracketMatcher(pattern string, startIdx int, bracketType rune) (substr string, lastIdx int) {
 	depth := 0
 	for i := startIdx; i < len(pattern); i++ {
 		c := pattern[i]
 
+		openBracket := '('
+		closeBracket := ')'
+
+		if bracketType == '[' {
+			openBracket = '['
+			closeBracket = ']'
+		}
+
 		switch c {
-		case '(':
+		case byte(openBracket):
 			{
 				depth++
 			}
-		case ')':
+		case byte(closeBracket):
 			{
 				depth--
 				if depth == 0 {
@@ -131,8 +139,8 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		return len(text) == 0, 0
 	}
 
-	if len(pattern) >= 5 && pattern[0] == '(' {
-		substr, lastIdx := bracketMatcher(pattern, 0)
+	if len(pattern) > 1 && (pattern[0] == '(' || pattern[0] == '[') {
+		substr, lastIdx := bracketMatcher(pattern, 0, rune(pattern[0]))
 		captureGroups = append(captureGroups, substr)
 		if substr == "" || lastIdx+1 > len(pattern) {
 			fmt.Println("matchHere returning false: empty substr or lastIdx out of range")
@@ -146,15 +154,48 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		fmt.Println()
 		parts := splitAlternation(substr)
 
+		if pattern[0] == '[' {
+			// parse the class
+			group := substr
+			negate := false
+			if len(group) > 0 && group[0] == '^' {
+				negate = true
+				group = group[1:]
+			}
+
+			atomPattern := pattern[:lastIdx+1]
+
+			// Quantifiers after the class → delegate to matchRepetition
+			if lastIdx+1 < len(pattern) {
+				switch pattern[lastIdx+1] {
+				case '+':
+					return matchRepetition(atomPattern, text, pattern[lastIdx+2:], true)
+				case '?':
+					return matchRepetition(atomPattern, text, pattern[lastIdx+2:], false)
+				}
+			}
+
+			if len(text) == 0 {
+				return false, 0
+			}
+			ch := rune(text[0])
+			found := strings.ContainsRune(group, ch)
+			ok := (found && !negate) || (!found && negate)
+			if !ok {
+				return false, 0
+			}
+
+			matched, consumed := matchHere(text[1:], pattern[lastIdx+1:])
+			return matched, consumed + 1
+		}
+
 		if !strings.Contains(substr, "(") {
 			finalConsumed := 0
 			for _, part := range parts {
+
 				matched, consumed := matchHere(text, part)
 				finalConsumed += consumed
 				if matched {
-					fmt.Printf("lastIdx: %v\n", lastIdx)
-					fmt.Printf("len: %v\n", len(pattern))
-					fmt.Printf("length: %v\n", len(pattern) < lastIdx)
 					if lastIdx+1 >= len(pattern) {
 						return true, consumed
 					}
@@ -163,7 +204,7 @@ func matchHere(text []byte, pattern string) (bool, int) {
 					if pattern[lastIdx+1] == '+' || pattern[lastIdx+1] == '?' {
 						newLastIdx++
 					}
-					matchedRest, restConsumed := matchHere(text[consumed:], pattern[lastIdx+1:])
+					matchedRest, restConsumed := matchHere(text[consumed:], pattern[newLastIdx:])
 					if matchedRest {
 						return true, consumed + restConsumed
 					}
