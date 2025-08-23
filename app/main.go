@@ -255,73 +255,63 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 	fmt.Printf("at least one: %v\n", atLeastOne)
 	fmt.Println()
 
+	orig := text
+	var consumedList []int
 	totalConsumed := 0
 
+	// Match at least one if required
 	if atLeastOne {
 		if len(text) == 0 {
-			fmt.Println("matchRepetition returning false: atLeastOne but text empty")
 			return false, 0
 		}
 		matched, consumed := matchHere(text, atom)
 		if !matched || consumed == 0 {
-			fmt.Println("matchRepetition returning false: atLeastOne failed to match atom")
 			return false, 0
 		}
-		text = text[consumed:]
+		consumedList = append(consumedList, consumed)
 		totalConsumed += consumed
+		text = text[consumed:]
 	}
 
-	for len(text) > 0 {
+	// Greedily consume as many atoms as possible
+	for {
 		matched, consumed := matchHere(text, atom)
 		if !matched || consumed == 0 {
 			break
 		}
-		text = text[consumed:]
+		consumedList = append(consumedList, consumed)
 		totalConsumed += consumed
+		text = text[consumed:]
 	}
 
-	if totalConsumed > len(text)+totalConsumed {
-		fmt.Println("matchRepetition returning false: safety guard triggered")
-		return false, 0
+	// Prefix sum for backtracking
+	prefix := make([]int, len(consumedList)+1)
+	for i := 0; i < len(consumedList); i++ {
+		prefix[i+1] = prefix[i] + consumedList[i]
 	}
 
-	fmt.Printf("pattern: %v\n", pattern)
-	fmt.Printf("text: %v\n", string(text))
+	fmt.Println(prefix)
+	fmt.Println(totalConsumed)
 
-	matched, consumed := matchHere(text, pattern)
-	if matched {
-		return true, totalConsumed + consumed
+	// Try matching the rest of the pattern with backtracking
+	minReps := 0
+	if atLeastOne {
+		minReps = 1
+	}
+
+	for reps := len(consumedList); reps >= minReps; reps-- {
+		bytesConsumed := prefix[reps]
+		fmt.Println(bytesConsumed)
+		remaining := orig[bytesConsumed:]
+		matched, remConsumed := matchHere(remaining, pattern)
+		if matched {
+			return true, bytesConsumed + remConsumed
+		}
 	}
 
 	fmt.Println("matchRepetition returning false: remaining pattern did not match")
 	return false, 0
 }
-
-func nextAtom(pattern string) (string, string, error) {
-	if len(pattern) == 0 {
-		return "", "", fmt.Errorf("empty pattern")
-	}
-
-	switch pattern[0] {
-	case '(':
-		atom, lastIdx := bracketMatcher(pattern, 0)
-		if lastIdx == -1 {
-			return "", "", fmt.Errorf("unmatched '('")
-		}
-		return atom, pattern[lastIdx+1:], nil
-
-	case '\\':
-		if len(pattern) < 2 {
-			return "", "", fmt.Errorf("dangling escape")
-		}
-		return pattern[:2], pattern[2:], nil
-
-	default:
-		return pattern[:1], pattern[1:], nil
-	}
-}
-
-// func matchAtom
 
 func matchLine(line []byte, pattern string) (bool, error) {
 	var ok bool
