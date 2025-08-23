@@ -221,7 +221,11 @@ func matchHere(text []byte, pattern string) (bool, int) {
 
 		// Backtrack pattern
 		if pattern[1] >= '0' && pattern[1] <= '9' {
-			idx := int(pattern[1]) - 1
+			idx := (pattern[1] - '0') - 1
+			fmt.Printf("idx: %v\n", idx)
+			fmt.Printf("capture groups: %v\n", captureGroups)
+			fmt.Println(pattern)
+			fmt.Println(string(text))
 			newPattern := captureGroups[idx]
 			if len(pattern) > 2 {
 				newPattern += pattern[2:]
