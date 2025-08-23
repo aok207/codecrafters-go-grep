@@ -141,7 +141,6 @@ func matchHere(text []byte, pattern string) (bool, int) {
 
 	if len(pattern) > 1 && (pattern[0] == '(' || pattern[0] == '[') {
 		substr, lastIdx := bracketMatcher(pattern, 0, rune(pattern[0]))
-		captureGroups = append(captureGroups, substr)
 		if substr == "" || lastIdx+1 > len(pattern) {
 			fmt.Println("matchHere returning false: empty substr or lastIdx out of range")
 			return false, 0
@@ -206,6 +205,8 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				matched, consumed := matchHere(text, part)
 				finalConsumed += consumed
 				if matched {
+					captureGroups = append(captureGroups, string(text[:consumed]))
+
 					if lastIdx+1 >= len(pattern) {
 						return true, consumed
 					}
