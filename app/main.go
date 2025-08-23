@@ -221,7 +221,7 @@ func matchHere(text []byte, pattern string) (bool, int) {
 
 		// Backtrack pattern
 		if pattern[1] >= '0' && pattern[1] <= '9' {
-			idx := int(pattern[1])
+			idx := int(pattern[1]) - 1
 			newPattern := captureGroups[idx]
 			if len(pattern) > 2 {
 				newPattern += pattern[2:]
