@@ -171,7 +171,17 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				case '+':
 					return matchRepetition(atomPattern, text, pattern[lastIdx+2:], true)
 				case '?':
-					return matchRepetition(atomPattern, text, pattern[lastIdx+2:], false)
+					if len(text) > 0 {
+						ch := rune(text[0])
+						if (strings.ContainsRune(group, ch) && !negate) || (!strings.ContainsRune(group, ch) && negate) {
+							matched, consumed := matchHere(text[1:], pattern[lastIdx+2:])
+							if matched {
+								return true, consumed + 1
+							}
+						}
+					}
+					// Zero occurrence
+					return matchHere(text, pattern[lastIdx+2:])
 				}
 			}
 
@@ -251,7 +261,18 @@ func matchHere(text []byte, pattern string) (bool, int) {
 			case '+':
 				return matchRepetition(pattern[:2], text, pattern[3:], true)
 			case '?':
-				return matchRepetition(pattern[:2], text, pattern[3:], false)
+				if len(text) > 0 {
+					// Try matching the atom once
+					matched, consumed := matchHere(text, pattern[:1])
+					if matched && consumed > 0 {
+						// If it matches once, continue with the rest of the pattern
+						if restMatched, restConsumed := matchHere(text[consumed:], pattern[3:]); restMatched {
+							return true, consumed + restConsumed
+						}
+					}
+				}
+				// Zero occurrence case: skip the atom
+				return matchHere(text, pattern[3:])
 			}
 		}
 
@@ -303,7 +324,18 @@ func matchHere(text []byte, pattern string) (bool, int) {
 			return matchRepetition(pattern[0:1], text, pattern[2:], true)
 		}
 		if pattern[1] == '?' {
-			return matchRepetition(pattern[0:1], text, pattern[2:], false)
+			if len(text) > 0 {
+				// Try matching the atom once
+				matched, consumed := matchHere(text, pattern[:1])
+				if matched && consumed > 0 {
+					// If it matches once, continue with the rest of the pattern
+					if restMatched, restConsumed := matchHere(text[consumed:], pattern[2:]); restMatched {
+						return true, consumed + restConsumed
+					}
+				}
+			}
+			// Zero occurrence case: skip the atom
+			return matchHere(text, pattern[2:])
 		}
 	}
 
