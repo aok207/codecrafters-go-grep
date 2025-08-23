@@ -289,7 +289,7 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		}
 	}
 
-	if len(text) > 0 && (pattern[0] == text[0] || pattern[0] == '.') {
+	if len(text) > 0 && (pattern[0] == text[0] || pattern[0] == '.' || pattern[0] == '+' || pattern[0] == '?') {
 		matched, consumed := matchHere(text[1:], pattern[1:])
 		return matched, consumed + 1
 	}
