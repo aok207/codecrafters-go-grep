@@ -245,17 +245,35 @@ func matchHere(text []byte, pattern string) (bool, int) {
 			fmt.Println("matchHere returning false: text empty for escape sequence")
 			return false, 0
 		}
+
+		if len(pattern) >= 3 {
+			switch pattern[2] {
+			case '+':
+				return matchRepetition(pattern[:2], text, pattern[3:], true)
+			case '?':
+				return matchRepetition(pattern[:2], text, pattern[3:], false)
+			}
+		}
+
+		var nextPattern string
+
+		if len(pattern) < 3 {
+			nextPattern = ""
+		} else {
+			nextPattern = pattern[2:]
+		}
+
 		switch pattern[1] {
 		case 'd':
 			{
 				if text[0] >= '0' && text[0] <= '9' {
-					matched, consumed := matchHere(text[1:], pattern[2:])
+					matched, consumed := matchHere(text[1:], nextPattern)
 					return matched, consumed + 1
 				}
 			}
 		case 'w':
 			if (text[0] >= '0' && text[0] <= '9') || (text[0] == '_') || (text[0] >= 'a' && text[0] <= 'z') || (text[0] >= 'A' && text[0] <= 'Z') {
-				matched, consumed := matchHere(text[1:], pattern[2:])
+				matched, consumed := matchHere(text[1:], nextPattern)
 				return matched, consumed + 1
 			}
 		}
@@ -289,7 +307,7 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		}
 	}
 
-	if len(text) > 0 && (pattern[0] == text[0] || pattern[0] == '.' || pattern[0] == '+' || pattern[0] == '?') {
+	if len(text) > 0 && (pattern[0] == text[0] || pattern[0] == '.') {
 		matched, consumed := matchHere(text[1:], pattern[1:])
 		return matched, consumed + 1
 	}
