@@ -114,6 +114,8 @@ func splitAlternation(expr string) []string {
 	return parts
 }
 
+var captureGroups []string
+
 func matchHere(text []byte, pattern string) (bool, int) {
 	fmt.Println()
 	fmt.Println("Inside of Match Here")
@@ -131,6 +133,7 @@ func matchHere(text []byte, pattern string) (bool, int) {
 
 	if len(pattern) >= 5 && pattern[0] == '(' {
 		substr, lastIdx := bracketMatcher(pattern, 0)
+		captureGroups = append(captureGroups, substr)
 		if substr == "" || lastIdx+1 > len(pattern) {
 			fmt.Println("matchHere returning false: empty substr or lastIdx out of range")
 			return false, 0
@@ -203,21 +206,29 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		}
 		switch pattern[1] {
 		case 'd':
-			if text[0] >= '0' && text[0] <= '9' {
-				match := "0123456789"
-				if strings.ContainsRune(match, rune(text[0])) {
+			{
+				if text[0] >= '0' && text[0] <= '9' {
 					matched, consumed := matchHere(text[1:], pattern[2:])
 					return matched, consumed + 1
 				}
 			}
 		case 'w':
-			match := "0123456789abcdefghijklmnopqrstuvwxyz_ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-			if strings.ContainsRune(match, rune(text[0])) {
+			if (text[0] >= '0' && text[0] <= '9') || (text[0] == '_') || (text[0] >= 'a' && text[0] <= 'z') || (text[0] >= 'A' && text[0] <= 'Z') {
 				matched, consumed := matchHere(text[1:], pattern[2:])
 				return matched, consumed + 1
 			}
-
 		}
+
+		// Backtrack pattern
+		if pattern[1] >= '0' && pattern[1] <= '9' {
+			idx := int(pattern[1])
+			newPattern := captureGroups[idx]
+			if len(pattern) > 2 {
+				newPattern += pattern[2:]
+			}
+			return matchHere(text, newPattern)
+		}
+
 		fmt.Printf("%v\n", pattern)
 		fmt.Printf("%v\n", string(text))
 		fmt.Println("matchHere returning false: escape sequence did not match")
