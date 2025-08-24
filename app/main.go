@@ -259,7 +259,6 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				if pattern[0] == '(' {
 					captureGroups[parenthesisStack[len(parenthesisStack)-1]] = string(text[:consumed])
 					fmt.Println(string(text[:consumed]))
-					fmt.Println(parenthesisIdx)
 					fmt.Println(captureGroups)
 					parenthesisStack = parenthesisStack[:len(parenthesisStack)-1]
 				}
