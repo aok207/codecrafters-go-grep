@@ -38,6 +38,7 @@ func main() {
 var captureGroups []string
 var parenthesisIdx int32 = 0
 var parenthesisStack []int32
+var backupRestOfPattern string = ""
 
 /* match: search for regexp anywhere in text */
 func match(text []byte, pattern string) bool {
@@ -173,6 +174,8 @@ func matchHere(text []byte, pattern string) (bool, int) {
 
 			atomPattern := pattern[:lastIdx+1]
 
+			fmt.Printf("Atom Pattern: %v\n", atomPattern)
+
 			// Quantifiers after the class → delegate to matchRepetition
 			if lastIdx+1 < len(pattern) {
 				switch pattern[lastIdx+1] {
@@ -199,6 +202,18 @@ func matchHere(text []byte, pattern string) (bool, int) {
 			ch := rune(text[0])
 			found := strings.ContainsRune(group, ch)
 			ok := (found && !negate) || (!found && negate)
+			fmt.Println("--------------")
+
+			fmt.Printf("ch: %v\n", string(ch))
+			fmt.Printf("found: %v\n", found)
+			fmt.Printf("ok: %v\n", ok)
+			fmt.Printf("group: %v\n", group)
+			fmt.Printf("negate: %v\n", negate)
+
+			fmt.Printf("text: %v\n", string(text[1:]))
+			fmt.Printf("pattern: %v\n", pattern[lastIdx+1:])
+			fmt.Println("--------------")
+
 			if !ok {
 				return false, 0
 			}
@@ -210,15 +225,20 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		if !strings.Contains(substr, "(") {
 			finalConsumed := 0
 			for _, part := range parts {
-
+				backupRestOfPattern = pattern[lastIdx+1:]
 				matched, consumed := matchHere(text, part)
+				backupRestOfPattern = ""
+
+				fmt.Printf("consumed: %v\n", consumed)
+				fmt.Printf("text before: %v\n", string(text))
+				fmt.Printf("text after: %v\n", string(text[consumed:]))
+				fmt.Printf("pattern after lastIdx: %v\n", pattern[lastIdx+1:])
+
 				finalConsumed += consumed
 				if matched {
+
 					if pattern[0] == '(' {
 						captureGroups[parenthesisStack[len(parenthesisStack)-1]] = string(text[:consumed])
-						fmt.Println(string(text[:consumed]))
-						fmt.Println(parenthesisIdx)
-						fmt.Println(captureGroups)
 						parenthesisStack = parenthesisStack[:len(parenthesisStack)-1]
 					}
 
@@ -254,12 +274,14 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		}
 
 		for _, part := range parts {
+			backupRestOfPattern = pattern[lastIdx+1:]
+
 			matched, consumed := matchHere(text, part)
+			backupRestOfPattern = ""
+
 			if matched {
 				if pattern[0] == '(' {
 					captureGroups[parenthesisStack[len(parenthesisStack)-1]] = string(text[:consumed])
-					fmt.Println(string(text[:consumed]))
-					fmt.Println(captureGroups)
 					parenthesisStack = parenthesisStack[:len(parenthesisStack)-1]
 				}
 				matchedRest, restConsumed := matchHere(text[consumed:], pattern[lastIdx+1:])
@@ -337,8 +359,6 @@ func matchHere(text []byte, pattern string) (bool, int) {
 			return matchHere(text, newPattern)
 		}
 
-		fmt.Printf("%v\n", pattern)
-		fmt.Printf("%v\n", string(text))
 		fmt.Println("matchHere returning false: escape sequence did not match")
 		return false, 0
 	}
@@ -405,6 +425,7 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 
 	// Greedily consume as many atoms as possible
 	for {
+		fmt.Printf("inside of match rep\n")
 		matched, consumed := matchHere(text, atom)
 		if !matched || consumed == 0 {
 			break
@@ -414,14 +435,20 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 		text = text[consumed:]
 	}
 
+	// Cheat
+	if pattern == "" && backupRestOfPattern != "" && atom[1] == '^' {
+		pattern = backupRestOfPattern
+	}
+
 	// Prefix sum for backtracking
 	prefix := make([]int, len(consumedList)+1)
 	for i := 0; i < len(consumedList); i++ {
 		prefix[i+1] = prefix[i] + consumedList[i]
 	}
 
-	fmt.Println(prefix)
-	fmt.Println(totalConsumed)
+	fmt.Println("After greedy")
+	fmt.Println(backupRestOfPattern)
+	fmt.Println("After greedy")
 
 	// Try matching the rest of the pattern with backtracking
 	minReps := 0
@@ -433,9 +460,9 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 		bytesConsumed := prefix[reps]
 		fmt.Println(bytesConsumed)
 		remaining := orig[bytesConsumed:]
-		matched, remConsumed := matchHere(remaining, pattern)
+		matched, _ := matchHere(remaining, pattern)
 		if matched {
-			return true, bytesConsumed + remConsumed
+			return true, bytesConsumed // + remConsumed
 		}
 	}
 

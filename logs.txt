@@ -1,0 +1,4807 @@
+
+Inside of Match Here
+text: abc-def is abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: abc-def is abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: abc-def is abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: abc-def is abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: abc-def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: a
+found: true
+ok: true
+group: abc
+negate: false
+text: bc-def is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: bc-def is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: bc-def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: b
+found: true
+ok: true
+group: abc
+negate: false
+text: c-def is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: c-def is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: c-def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: c
+found: true
+ok: true
+group: abc
+negate: false
+text: -def is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: -
+found: false
+ok: false
+group: abc
+negate: false
+text: def is abc-def, not efg, abc, or def
+pattern: 
+--------------
+After greedy
+-([def]+)
+After greedy
+3
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: 
+
+consumed: 3
+text before: abc-def is abc-def, not efg, abc, or def
+text after: -def is abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: -([def]+)
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: ([def]+)
+
+
+Pattern: ([def]+)
+Substr: [def]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: [def]+
+
+
+Pattern: [def]+
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+
+Inside of Match Repetition
+text: def is abc-def, not efg, abc, or def
+atom: [def]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: d
+found: true
+ok: true
+group: def
+negate: false
+text: ef is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: ef is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: ef is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: e
+found: true
+ok: true
+group: def
+negate: false
+text: f is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: f is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: f is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: f
+found: true
+ok: true
+group: def
+negate: false
+text:  is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch:  
+found: false
+ok: false
+group: def
+negate: false
+text: is abc-def, not efg, abc, or def
+pattern: 
+--------------
+After greedy
+
+After greedy
+3
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: 
+
+consumed: 3
+text before: def is abc-def, not efg, abc, or def
+text after:  is abc-def, not efg, abc, or def
+pattern after lastIdx: 
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern:  is \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: is abc-def, not efg, abc, or def
+pattern: is \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: s abc-def, not efg, abc, or def
+pattern: s \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text:  abc-def, not efg, abc, or def
+pattern:  \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: abc-def, not efg, abc, or def
+pattern: \1, not ([^xyz]+), \2, or \3
+
+idx: 0
+capture groups: [abc-def abc def ]
+\1, not ([^xyz]+), \2, or \3
+abc-def, not efg, abc, or def
+new pattern: abc-def
+
+Inside of Match Here
+text: abc-def, not efg, abc, or def
+pattern: abc-def, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: bc-def, not efg, abc, or def
+pattern: bc-def, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: c-def, not efg, abc, or def
+pattern: c-def, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: -def, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: def, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: ef, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: f, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: , not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text:  not efg, abc, or def
+pattern:  not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: not efg, abc, or def
+pattern: not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: ot efg, abc, or def
+pattern: ot ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: t efg, abc, or def
+pattern: t ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text:  efg, abc, or def
+pattern:  ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: efg, abc, or def
+pattern: ([^xyz]+), \2, or \3
+
+
+Pattern: ([^xyz]+), \2, or \3
+Substr: [^xyz]+
+lastIdx: 8
+
+
+Inside of Match Here
+text: efg, abc, or def
+pattern: [^xyz]+
+
+
+Pattern: [^xyz]+
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+
+Inside of Match Repetition
+text: efg, abc, or def
+atom: [^xyz]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: efg, abc, or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: e
+found: false
+ok: true
+group: xyz
+negate: true
+text: fg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: fg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: fg, abc, or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: f
+found: false
+ok: true
+group: xyz
+negate: true
+text: g, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: g, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: g, abc, or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: g
+found: false
+ok: true
+group: xyz
+negate: true
+text: , abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: , abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: , abc, or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: ,
+found: false
+ok: true
+group: xyz
+negate: true
+text:  abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text:  abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text:  abc, or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch:  
+found: false
+ok: true
+group: xyz
+negate: true
+text: abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: abc, or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: a
+found: false
+ok: true
+group: xyz
+negate: true
+text: bc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: bc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: bc, or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: b
+found: false
+ok: true
+group: xyz
+negate: true
+text: c, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: c, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: c, or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: c
+found: false
+ok: true
+group: xyz
+negate: true
+text: , or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: , or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: , or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: ,
+found: false
+ok: true
+group: xyz
+negate: true
+text:  or def
+pattern: 
+--------------
+
+Inside of Match Here
+text:  or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text:  or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch:  
+found: false
+ok: true
+group: xyz
+negate: true
+text: or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: or def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: o
+found: false
+ok: true
+group: xyz
+negate: true
+text: r def
+pattern: 
+--------------
+
+Inside of Match Here
+text: r def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: r def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: r
+found: false
+ok: true
+group: xyz
+negate: true
+text:  def
+pattern: 
+--------------
+
+Inside of Match Here
+text:  def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text:  def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch:  
+found: false
+ok: true
+group: xyz
+negate: true
+text: def
+pattern: 
+--------------
+
+Inside of Match Here
+text: def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: def
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: d
+found: false
+ok: true
+group: xyz
+negate: true
+text: ef
+pattern: 
+--------------
+
+Inside of Match Here
+text: ef
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: ef
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: e
+found: false
+ok: true
+group: xyz
+negate: true
+text: f
+pattern: 
+--------------
+
+Inside of Match Here
+text: f
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: f
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+--------------
+ch: f
+found: false
+ok: true
+group: xyz
+negate: true
+text: 
+pattern: 
+--------------
+
+Inside of Match Here
+text: 
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: 
+pattern: [^xyz]
+
+
+Pattern: [^xyz]
+Substr: ^xyz
+lastIdx: 5
+
+Atom Pattern: [^xyz]
+After greedy
+, \2, or \3
+After greedy
+16
+
+Inside of Match Here
+text: 
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+15
+
+Inside of Match Here
+text: f
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+14
+
+Inside of Match Here
+text: ef
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+13
+
+Inside of Match Here
+text: def
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+12
+
+Inside of Match Here
+text:  def
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+11
+
+Inside of Match Here
+text: r def
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+10
+
+Inside of Match Here
+text: or def
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+9
+
+Inside of Match Here
+text:  or def
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+8
+
+Inside of Match Here
+text: , or def
+pattern: , \2, or \3
+
+
+Inside of Match Here
+text:  or def
+pattern:  \2, or \3
+
+
+Inside of Match Here
+text: or def
+pattern: \2, or \3
+
+idx: 1
+capture groups: [abc-def abc def ]
+\2, or \3
+or def
+new pattern: abc
+
+Inside of Match Here
+text: or def
+pattern: abc, or \3
+
+matchHere returning false: literal/any char did not match
+7
+
+Inside of Match Here
+text: c, or def
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+6
+
+Inside of Match Here
+text: bc, or def
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+5
+
+Inside of Match Here
+text: abc, or def
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+4
+
+Inside of Match Here
+text:  abc, or def
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+3
+
+Inside of Match Here
+text: , abc, or def
+pattern: , \2, or \3
+
+
+Inside of Match Here
+text:  abc, or def
+pattern:  \2, or \3
+
+
+Inside of Match Here
+text: abc, or def
+pattern: \2, or \3
+
+idx: 1
+capture groups: [abc-def abc def ]
+\2, or \3
+abc, or def
+new pattern: abc
+
+Inside of Match Here
+text: abc, or def
+pattern: abc, or \3
+
+
+Inside of Match Here
+text: bc, or def
+pattern: bc, or \3
+
+
+Inside of Match Here
+text: c, or def
+pattern: c, or \3
+
+
+Inside of Match Here
+text: , or def
+pattern: , or \3
+
+
+Inside of Match Here
+text:  or def
+pattern:  or \3
+
+
+Inside of Match Here
+text: or def
+pattern: or \3
+
+
+Inside of Match Here
+text: r def
+pattern: r \3
+
+
+Inside of Match Here
+text:  def
+pattern:  \3
+
+
+Inside of Match Here
+text: def
+pattern: \3
+
+idx: 2
+capture groups: [abc-def abc def ]
+\3
+def
+new pattern: def
+
+Inside of Match Here
+text: def
+pattern: def
+
+
+Inside of Match Here
+text: ef
+pattern: ef
+
+
+Inside of Match Here
+text: f
+pattern: f
+
+
+Inside of Match Here
+text: 
+pattern: 
+
+consumed: 16
+text before: efg, abc, or def
+text after: 
+pattern after lastIdx: , \2, or \3
+
+Inside of Match Here
+text: 
+pattern: , \2, or \3
+
+matchHere returning false: literal/any char did not match
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: bc-def is abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: bc-def is abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: bc-def is abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: bc-def is abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: bc-def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: b
+found: true
+ok: true
+group: abc
+negate: false
+text: c-def is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: c-def is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: c-def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: c
+found: true
+ok: true
+group: abc
+negate: false
+text: -def is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: -
+found: false
+ok: false
+group: abc
+negate: false
+text: def is abc-def, not efg, abc, or def
+pattern: 
+--------------
+After greedy
+-([def]+)
+After greedy
+2
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: 
+
+consumed: 2
+text before: bc-def is abc-def, not efg, abc, or def
+text after: -def is abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: -([def]+)
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: ([def]+)
+
+
+Pattern: ([def]+)
+Substr: [def]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: [def]+
+
+
+Pattern: [def]+
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+
+Inside of Match Repetition
+text: def is abc-def, not efg, abc, or def
+atom: [def]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: d
+found: true
+ok: true
+group: def
+negate: false
+text: ef is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: ef is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: ef is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: e
+found: true
+ok: true
+group: def
+negate: false
+text: f is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: f is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: f is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: f
+found: true
+ok: true
+group: def
+negate: false
+text:  is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch:  
+found: false
+ok: false
+group: def
+negate: false
+text: is abc-def, not efg, abc, or def
+pattern: 
+--------------
+After greedy
+
+After greedy
+3
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: 
+
+consumed: 3
+text before: def is abc-def, not efg, abc, or def
+text after:  is abc-def, not efg, abc, or def
+pattern after lastIdx: 
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern:  is \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: is abc-def, not efg, abc, or def
+pattern: is \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: s abc-def, not efg, abc, or def
+pattern: s \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text:  abc-def, not efg, abc, or def
+pattern:  \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: abc-def, not efg, abc, or def
+pattern: \1, not ([^xyz]+), \2, or \3
+
+idx: 0
+capture groups: [bc-def bc def efg, abc, or def]
+\1, not ([^xyz]+), \2, or \3
+abc-def, not efg, abc, or def
+new pattern: bc-def
+
+Inside of Match Here
+text: abc-def, not efg, abc, or def
+pattern: bc-def, not ([^xyz]+), \2, or \3
+
+matchHere returning false: literal/any char did not match
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: c-def is abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: c-def is abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: c-def is abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: c-def is abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: c-def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: c
+found: true
+ok: true
+group: abc
+negate: false
+text: -def is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: -
+found: false
+ok: false
+group: abc
+negate: false
+text: def is abc-def, not efg, abc, or def
+pattern: 
+--------------
+After greedy
+-([def]+)
+After greedy
+1
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: 
+
+consumed: 1
+text before: c-def is abc-def, not efg, abc, or def
+text after: -def is abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: -([def]+)
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: ([def]+)
+
+
+Pattern: ([def]+)
+Substr: [def]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: [def]+
+
+
+Pattern: [def]+
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+
+Inside of Match Repetition
+text: def is abc-def, not efg, abc, or def
+atom: [def]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: d
+found: true
+ok: true
+group: def
+negate: false
+text: ef is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: ef is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: ef is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: e
+found: true
+ok: true
+group: def
+negate: false
+text: f is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: f is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: f is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: f
+found: true
+ok: true
+group: def
+negate: false
+text:  is abc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch:  
+found: false
+ok: false
+group: def
+negate: false
+text: is abc-def, not efg, abc, or def
+pattern: 
+--------------
+After greedy
+
+After greedy
+3
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: 
+
+consumed: 3
+text before: def is abc-def, not efg, abc, or def
+text after:  is abc-def, not efg, abc, or def
+pattern after lastIdx: 
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern:  is \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: is abc-def, not efg, abc, or def
+pattern: is \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: s abc-def, not efg, abc, or def
+pattern: s \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text:  abc-def, not efg, abc, or def
+pattern:  \1, not ([^xyz]+), \2, or \3
+
+
+Inside of Match Here
+text: abc-def, not efg, abc, or def
+pattern: \1, not ([^xyz]+), \2, or \3
+
+idx: 0
+capture groups: [c-def c def efg, abc, or def]
+\1, not ([^xyz]+), \2, or \3
+abc-def, not efg, abc, or def
+new pattern: c-def
+
+Inside of Match Here
+text: abc-def, not efg, abc, or def
+pattern: c-def, not ([^xyz]+), \2, or \3
+
+matchHere returning false: literal/any char did not match
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: -def is abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: -def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: -
+found: false
+ok: false
+group: abc
+negate: false
+text: def is abc-def, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: -def is abc-def, not efg, abc, or def
+text after: -def is abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: def is abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: def is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: d
+found: false
+ok: false
+group: abc
+negate: false
+text: ef is abc-def, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: def is abc-def, not efg, abc, or def
+text after: def is abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: ef is abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: ef is abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: ef is abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: ef is abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: ef is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: e
+found: false
+ok: false
+group: abc
+negate: false
+text: f is abc-def, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: ef is abc-def, not efg, abc, or def
+text after: ef is abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: f is abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: f is abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: f is abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: f is abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: f is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: f
+found: false
+ok: false
+group: abc
+negate: false
+text:  is abc-def, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: f is abc-def, not efg, abc, or def
+text after: f is abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text:  is abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text:  is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch:  
+found: false
+ok: false
+group: abc
+negate: false
+text: is abc-def, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before:  is abc-def, not efg, abc, or def
+text after:  is abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: is abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: is abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: is abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: is abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: is abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: i
+found: false
+ok: false
+group: abc
+negate: false
+text: s abc-def, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: is abc-def, not efg, abc, or def
+text after: is abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: s abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: s abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: s abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: s abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: s abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: s
+found: false
+ok: false
+group: abc
+negate: false
+text:  abc-def, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: s abc-def, not efg, abc, or def
+text after: s abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text:  abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text:  abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text:  abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text:  abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text:  abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch:  
+found: false
+ok: false
+group: abc
+negate: false
+text: abc-def, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before:  abc-def, not efg, abc, or def
+text after:  abc-def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: abc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: abc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: abc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: abc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: abc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: a
+found: true
+ok: true
+group: abc
+negate: false
+text: bc-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: bc-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: bc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: b
+found: true
+ok: true
+group: abc
+negate: false
+text: c-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: c-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: c-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: c
+found: true
+ok: true
+group: abc
+negate: false
+text: -def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: -
+found: false
+ok: false
+group: abc
+negate: false
+text: def, not efg, abc, or def
+pattern: 
+--------------
+After greedy
+-([def]+)
+After greedy
+3
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: 
+
+consumed: 3
+text before: abc-def, not efg, abc, or def
+text after: -def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: -([def]+)
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: ([def]+)
+
+
+Pattern: ([def]+)
+Substr: [def]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: [def]+
+
+
+Pattern: [def]+
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+
+Inside of Match Repetition
+text: def, not efg, abc, or def
+atom: [def]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: d
+found: true
+ok: true
+group: def
+negate: false
+text: ef, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: e
+found: true
+ok: true
+group: def
+negate: false
+text: f, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: f
+found: true
+ok: true
+group: def
+negate: false
+text: , not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: ,
+found: false
+ok: false
+group: def
+negate: false
+text:  not efg, abc, or def
+pattern: 
+--------------
+After greedy
+
+After greedy
+3
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: 
+
+consumed: 3
+text before: def, not efg, abc, or def
+text after: , not efg, abc, or def
+pattern after lastIdx: 
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern:  is \1, not ([^xyz]+), \2, or \3
+
+matchHere returning false: literal/any char did not match
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: bc-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: bc-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: bc-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: bc-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: bc-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: b
+found: true
+ok: true
+group: abc
+negate: false
+text: c-def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: c-def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: c-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: c
+found: true
+ok: true
+group: abc
+negate: false
+text: -def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: -
+found: false
+ok: false
+group: abc
+negate: false
+text: def, not efg, abc, or def
+pattern: 
+--------------
+After greedy
+-([def]+)
+After greedy
+2
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: 
+
+consumed: 2
+text before: bc-def, not efg, abc, or def
+text after: -def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: -([def]+)
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: ([def]+)
+
+
+Pattern: ([def]+)
+Substr: [def]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: [def]+
+
+
+Pattern: [def]+
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+
+Inside of Match Repetition
+text: def, not efg, abc, or def
+atom: [def]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: d
+found: true
+ok: true
+group: def
+negate: false
+text: ef, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: e
+found: true
+ok: true
+group: def
+negate: false
+text: f, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: f
+found: true
+ok: true
+group: def
+negate: false
+text: , not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: ,
+found: false
+ok: false
+group: def
+negate: false
+text:  not efg, abc, or def
+pattern: 
+--------------
+After greedy
+
+After greedy
+3
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: 
+
+consumed: 3
+text before: def, not efg, abc, or def
+text after: , not efg, abc, or def
+pattern after lastIdx: 
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern:  is \1, not ([^xyz]+), \2, or \3
+
+matchHere returning false: literal/any char did not match
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: c-def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: c-def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: c-def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: c-def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: c-def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: c
+found: true
+ok: true
+group: abc
+negate: false
+text: -def, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: -
+found: false
+ok: false
+group: abc
+negate: false
+text: def, not efg, abc, or def
+pattern: 
+--------------
+After greedy
+-([def]+)
+After greedy
+1
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: 
+
+consumed: 1
+text before: c-def, not efg, abc, or def
+text after: -def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: -([def]+)
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: ([def]+)
+
+
+Pattern: ([def]+)
+Substr: [def]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: [def]+
+
+
+Pattern: [def]+
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+
+Inside of Match Repetition
+text: def, not efg, abc, or def
+atom: [def]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: d
+found: true
+ok: true
+group: def
+negate: false
+text: ef, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: e
+found: true
+ok: true
+group: def
+negate: false
+text: f, not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: f
+found: true
+ok: true
+group: def
+negate: false
+text: , not efg, abc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: [def]
+
+
+Pattern: [def]
+Substr: def
+lastIdx: 4
+
+Atom Pattern: [def]
+--------------
+ch: ,
+found: false
+ok: false
+group: def
+negate: false
+text:  not efg, abc, or def
+pattern: 
+--------------
+After greedy
+
+After greedy
+3
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: 
+
+consumed: 3
+text before: def, not efg, abc, or def
+text after: , not efg, abc, or def
+pattern after lastIdx: 
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern:  is \1, not ([^xyz]+), \2, or \3
+
+matchHere returning false: literal/any char did not match
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: -def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: -def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: -
+found: false
+ok: false
+group: abc
+negate: false
+text: def, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: -def, not efg, abc, or def
+text after: -def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: def, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: def, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: d
+found: false
+ok: false
+group: abc
+negate: false
+text: ef, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: def, not efg, abc, or def
+text after: def, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: ef, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: ef, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: e
+found: false
+ok: false
+group: abc
+negate: false
+text: f, not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: ef, not efg, abc, or def
+text after: ef, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: f, not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: f, not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: f
+found: false
+ok: false
+group: abc
+negate: false
+text: , not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: f, not efg, abc, or def
+text after: f, not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: , not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: , not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: ,
+found: false
+ok: false
+group: abc
+negate: false
+text:  not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: , not efg, abc, or def
+text after: , not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text:  not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text:  not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text:  not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text:  not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text:  not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch:  
+found: false
+ok: false
+group: abc
+negate: false
+text: not efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before:  not efg, abc, or def
+text after:  not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: not efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: not efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: not efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: not efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: not efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: n
+found: false
+ok: false
+group: abc
+negate: false
+text: ot efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: not efg, abc, or def
+text after: not efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: ot efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: ot efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: ot efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: ot efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: ot efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: o
+found: false
+ok: false
+group: abc
+negate: false
+text: t efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: ot efg, abc, or def
+text after: ot efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: t efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: t efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: t efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: t efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: t efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: t
+found: false
+ok: false
+group: abc
+negate: false
+text:  efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: t efg, abc, or def
+text after: t efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text:  efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text:  efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text:  efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text:  efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text:  efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch:  
+found: false
+ok: false
+group: abc
+negate: false
+text: efg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before:  efg, abc, or def
+text after:  efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: efg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: efg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: efg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: efg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: efg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: e
+found: false
+ok: false
+group: abc
+negate: false
+text: fg, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: efg, abc, or def
+text after: efg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: fg, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: fg, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: fg, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: fg, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: fg, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: f
+found: false
+ok: false
+group: abc
+negate: false
+text: g, abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: fg, abc, or def
+text after: fg, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: g, abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: g, abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: g, abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: g, abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: g, abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: g
+found: false
+ok: false
+group: abc
+negate: false
+text: , abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: g, abc, or def
+text after: g, abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: , abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: , abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: , abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: , abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: , abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: ,
+found: false
+ok: false
+group: abc
+negate: false
+text:  abc, or def
+pattern: 
+--------------
+consumed: 0
+text before: , abc, or def
+text after: , abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text:  abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text:  abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text:  abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text:  abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text:  abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch:  
+found: false
+ok: false
+group: abc
+negate: false
+text: abc, or def
+pattern: 
+--------------
+consumed: 0
+text before:  abc, or def
+text after:  abc, or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: abc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: abc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: abc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: abc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: abc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: a
+found: true
+ok: true
+group: abc
+negate: false
+text: bc, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: bc, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: bc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: b
+found: true
+ok: true
+group: abc
+negate: false
+text: c, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: c, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: c, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: c
+found: true
+ok: true
+group: abc
+negate: false
+text: , or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: , or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: , or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: ,
+found: false
+ok: false
+group: abc
+negate: false
+text:  or def
+pattern: 
+--------------
+After greedy
+-([def]+)
+After greedy
+3
+
+Inside of Match Here
+text: , or def
+pattern: 
+
+consumed: 3
+text before: abc, or def
+text after: , or def
+pattern after lastIdx: -([def]+)
+
+Inside of Match Here
+text: , or def
+pattern: -([def]+)
+
+matchHere returning false: literal/any char did not match
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: bc, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: bc, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: bc, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: bc, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: bc, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: b
+found: true
+ok: true
+group: abc
+negate: false
+text: c, or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: c, or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: c, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: c
+found: true
+ok: true
+group: abc
+negate: false
+text: , or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: , or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: , or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: ,
+found: false
+ok: false
+group: abc
+negate: false
+text:  or def
+pattern: 
+--------------
+After greedy
+-([def]+)
+After greedy
+2
+
+Inside of Match Here
+text: , or def
+pattern: 
+
+consumed: 2
+text before: bc, or def
+text after: , or def
+pattern after lastIdx: -([def]+)
+
+Inside of Match Here
+text: , or def
+pattern: -([def]+)
+
+matchHere returning false: literal/any char did not match
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: c, or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: c, or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: c, or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: c, or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: c, or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: c
+found: true
+ok: true
+group: abc
+negate: false
+text: , or def
+pattern: 
+--------------
+
+Inside of Match Here
+text: , or def
+pattern: 
+
+inside of match rep
+
+Inside of Match Here
+text: , or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: ,
+found: false
+ok: false
+group: abc
+negate: false
+text:  or def
+pattern: 
+--------------
+After greedy
+-([def]+)
+After greedy
+1
+
+Inside of Match Here
+text: , or def
+pattern: 
+
+consumed: 1
+text before: c, or def
+text after: , or def
+pattern after lastIdx: -([def]+)
+
+Inside of Match Here
+text: , or def
+pattern: -([def]+)
+
+matchHere returning false: literal/any char did not match
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: , or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: , or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: , or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: , or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: , or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: ,
+found: false
+ok: false
+group: abc
+negate: false
+text:  or def
+pattern: 
+--------------
+consumed: 0
+text before: , or def
+text after: , or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text:  or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text:  or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text:  or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text:  or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text:  or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch:  
+found: false
+ok: false
+group: abc
+negate: false
+text: or def
+pattern: 
+--------------
+consumed: 0
+text before:  or def
+text after:  or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: or def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: or def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: or def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: or def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: or def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: o
+found: false
+ok: false
+group: abc
+negate: false
+text: r def
+pattern: 
+--------------
+consumed: 0
+text before: or def
+text after: or def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: r def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: r def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: r def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: r def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: r def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: r
+found: false
+ok: false
+group: abc
+negate: false
+text:  def
+pattern: 
+--------------
+consumed: 0
+text before: r def
+text after: r def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text:  def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text:  def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text:  def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text:  def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text:  def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch:  
+found: false
+ok: false
+group: abc
+negate: false
+text: def
+pattern: 
+--------------
+consumed: 0
+text before:  def
+text after:  def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: def
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: def
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: def
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: def
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: def
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: d
+found: false
+ok: false
+group: abc
+negate: false
+text: ef
+pattern: 
+--------------
+consumed: 0
+text before: def
+text after: def
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: ef
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: ef
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: ef
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: ef
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: ef
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: e
+found: false
+ok: false
+group: abc
+negate: false
+text: f
+pattern: 
+--------------
+consumed: 0
+text before: ef
+text after: ef
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+
+Inside of Match Here
+text: f
+pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+
+
+Pattern: (([abc]+)-([def]+)) is \1, not ([^xyz]+), \2, or \3
+Substr: ([abc]+)-([def]+)
+lastIdx: 18
+
+
+Inside of Match Here
+text: f
+pattern: ([abc]+)-([def]+)
+
+
+Pattern: ([abc]+)-([def]+)
+Substr: [abc]+
+lastIdx: 7
+
+
+Inside of Match Here
+text: f
+pattern: [abc]+
+
+
+Pattern: [abc]+
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+
+Inside of Match Repetition
+text: f
+atom: [abc]
+pattern: 
+at least one: true
+
+
+Inside of Match Here
+text: f
+pattern: [abc]
+
+
+Pattern: [abc]
+Substr: abc
+lastIdx: 4
+
+Atom Pattern: [abc]
+--------------
+ch: f
+found: false
+ok: false
+group: abc
+negate: false
+text: 
+pattern: 
+--------------
+consumed: 0
+text before: f
+text after: f
+pattern after lastIdx: -([def]+)
+matchHere returning false: alternation failed
+ok: false
