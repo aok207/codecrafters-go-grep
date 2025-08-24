@@ -35,6 +35,9 @@ func main() {
 	// default exit code is 0 which means success
 }
 
+var captureGroups []string
+var parenthesisIdx int32 = -1
+
 /* match: search for regexp anywhere in text */
 func match(text []byte, pattern string) bool {
 	if pattern[0] == '^' {
@@ -47,6 +50,9 @@ func match(text []byte, pattern string) bool {
 		if matched {
 			return true
 		}
+
+		// reset values
+		parenthesisIdx = -1
 	}
 
 	return false
@@ -120,9 +126,6 @@ func splitAlternation(expr string) []string {
 
 	return parts
 }
-
-var captureGroups []string
-var parenthesisIdx int32 = -1
 
 func matchHere(text []byte, pattern string) (bool, int) {
 	fmt.Println()
