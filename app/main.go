@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 	"os"
@@ -123,6 +122,7 @@ func splitAlternation(expr string) []string {
 }
 
 var captureGroups []string
+var parenthesisIdx int32 = -1
 
 func matchHere(text []byte, pattern string) (bool, int) {
 	fmt.Println()
@@ -140,6 +140,10 @@ func matchHere(text []byte, pattern string) (bool, int) {
 	}
 
 	if len(pattern) > 1 && (pattern[0] == '(' || pattern[0] == '[') {
+		if pattern[0] == '(' {
+			parenthesisIdx++
+		}
+
 		substr, lastIdx := bracketMatcher(pattern, 0, rune(pattern[0]))
 		if substr == "" || lastIdx+1 > len(pattern) {
 			fmt.Println("matchHere returning false: empty substr or lastIdx out of range")
@@ -205,7 +209,13 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				matched, consumed := matchHere(text, part)
 				finalConsumed += consumed
 				if matched {
-					captureGroups = append(captureGroups, string(text[:consumed]))
+					if pattern[0] == '(' {
+						captureGroups[parenthesisIdx] = string(text[:consumed])
+						fmt.Println(string(text[:consumed]))
+						fmt.Println(parenthesisIdx)
+						fmt.Println(captureGroups)
+						parenthesisIdx--
+					}
 
 					if lastIdx+1 >= len(pattern) {
 						return true, consumed
@@ -241,6 +251,13 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		for _, part := range parts {
 			matched, consumed := matchHere(text, part)
 			if matched {
+				if pattern[0] == '(' {
+					captureGroups[parenthesisIdx] = string(text[:consumed])
+					fmt.Println(string(text[:consumed]))
+					fmt.Println(parenthesisIdx)
+					fmt.Println(captureGroups)
+					parenthesisIdx--
+				}
 				matchedRest, restConsumed := matchHere(text[consumed:], pattern[lastIdx+1:])
 				if matchedRest {
 					return true, consumed + restConsumed
@@ -308,6 +325,8 @@ func matchHere(text []byte, pattern string) (bool, int) {
 			fmt.Println(pattern)
 			fmt.Println(string(text))
 			newPattern := captureGroups[idx]
+			fmt.Printf("new pattern: %v\n", newPattern)
+
 			if len(pattern) > 2 {
 				newPattern += pattern[2:]
 			}
@@ -426,22 +445,27 @@ func matchLine(line []byte, pattern string) (bool, error) {
 	// You can use print statements as follows for debugging, they'll be visible when running tests.
 	fmt.Fprintln(os.Stderr, "Logs from your program will appear here!")
 
-	if strings.HasPrefix(pattern, "[^") && strings.HasSuffix(pattern, "]") {
-		pattern = pattern[2 : len(pattern)-1]
+	// if strings.HasPrefix(pattern, "[^") && strings.HasSuffix(pattern, "]") {
+	// 	pattern = pattern[2 : len(pattern)-1]
 
-		for _, c := range pattern {
-			if !bytes.ContainsRune(line, c) {
-				return true, nil
-			}
-		}
+	// 	for _, c := range pattern {
+	// 		if !bytes.ContainsRune(line, c) {
+	// 			return true, nil
+	// 		}
+	// 	}
 
-		return false, nil
-	}
+	// 	return false, nil
+	// }
 
-	if strings.HasPrefix(pattern, "[") && strings.HasSuffix(pattern, "]") {
-		pattern = pattern[1 : len(pattern)-1]
-		return bytes.ContainsAny(line, pattern), nil
-	}
+	// if strings.HasPrefix(pattern, "[") && strings.HasSuffix(pattern, "]") {
+	// 	pattern = pattern[1 : len(pattern)-1]
+	// 	return bytes.ContainsAny(line, pattern), nil
+	// }
+
+	// Find the () count
+	groupCount := strings.Count(pattern, "(")
+
+	captureGroups = make([]string, groupCount)
 
 	ok = match(line, pattern)
 	fmt.Printf("ok: %v\n", ok)
