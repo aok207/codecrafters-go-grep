@@ -36,7 +36,8 @@ func main() {
 }
 
 var captureGroups []string
-var parenthesisIdx int32 = -1
+var parenthesisIdx int32 = 0
+var parenthesisStack []int32
 
 /* match: search for regexp anywhere in text */
 func match(text []byte, pattern string) bool {
@@ -52,7 +53,7 @@ func match(text []byte, pattern string) bool {
 		}
 
 		// reset values
-		parenthesisIdx = -1
+		parenthesisIdx = 0
 	}
 
 	return false
@@ -144,6 +145,7 @@ func matchHere(text []byte, pattern string) (bool, int) {
 
 	if len(pattern) > 1 && (pattern[0] == '(' || pattern[0] == '[') {
 		if pattern[0] == '(' {
+			parenthesisStack = append(parenthesisStack, parenthesisIdx)
 			parenthesisIdx++
 		}
 
@@ -213,11 +215,11 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				finalConsumed += consumed
 				if matched {
 					if pattern[0] == '(' {
-						captureGroups[parenthesisIdx] = string(text[:consumed])
+						captureGroups[parenthesisStack[len(parenthesisStack)-1]] = string(text[:consumed])
 						fmt.Println(string(text[:consumed]))
 						fmt.Println(parenthesisIdx)
 						fmt.Println(captureGroups)
-						parenthesisIdx--
+						parenthesisStack = parenthesisStack[:len(parenthesisStack)-1]
 					}
 
 					if lastIdx+1 >= len(pattern) {
@@ -255,11 +257,11 @@ func matchHere(text []byte, pattern string) (bool, int) {
 			matched, consumed := matchHere(text, part)
 			if matched {
 				if pattern[0] == '(' {
-					captureGroups[parenthesisIdx] = string(text[:consumed])
+					captureGroups[parenthesisStack[len(parenthesisStack)-1]] = string(text[:consumed])
 					fmt.Println(string(text[:consumed]))
 					fmt.Println(parenthesisIdx)
 					fmt.Println(captureGroups)
-					parenthesisIdx--
+					parenthesisStack = parenthesisStack[:len(parenthesisStack)-1]
 				}
 				matchedRest, restConsumed := matchHere(text[consumed:], pattern[lastIdx+1:])
 				if matchedRest {
