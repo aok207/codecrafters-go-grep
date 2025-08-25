@@ -154,9 +154,9 @@ func handleFiles(fileNames []string, pattern string) (int, error) {
 	for _, fileName := range fileNames {
 		count, err := readFileAndMatch(fileName, pattern, func(line string) {
 			if multi {
-				fmt.Println(line)
-			} else {
 				fmt.Println(fileName + ":" + line)
+			} else {
+				fmt.Println(line)
 			}
 		})
 		if err != nil {
