@@ -38,9 +38,6 @@ func main() {
 		for scanner.Scan() {
 			line := scanner.Text()
 
-			fmt.Println(line)
-			fmt.Println([]byte(line))
-
 			ok, err := matchLine([]byte(line), pattern)
 
 			if err != nil {
@@ -533,26 +530,6 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 func matchLine(line []byte, pattern string) (bool, error) {
 	var ok bool
 
-	// You can use print statements as follows for debugging, they'll be visible when running tests.
-	fmt.Fprintln(os.Stderr, "Logs from your program will appear here!")
-
-	// if strings.HasPrefix(pattern, "[^") && strings.HasSuffix(pattern, "]") {
-	// 	pattern = pattern[2 : len(pattern)-1]
-
-	// 	for _, c := range pattern {
-	// 		if !bytes.ContainsRune(line, c) {
-	// 			return true, nil
-	// 		}
-	// 	}
-
-	// 	return false, nil
-	// }
-
-	// if strings.HasPrefix(pattern, "[") && strings.HasSuffix(pattern, "]") {
-	// 	pattern = pattern[1 : len(pattern)-1]
-	// 	return bytes.ContainsAny(line, pattern), nil
-	// }
-
 	// Reset global variables
 	parenthesisIdx = 0
 	parenthesisStack = nil
@@ -570,7 +547,6 @@ func matchLine(line []byte, pattern string) (bool, error) {
 	captureGroups = make([]string, groupCount)
 
 	ok = match(line, pattern)
-	fmt.Printf("ok: %v\n", ok)
 
 	return ok, nil
 }
