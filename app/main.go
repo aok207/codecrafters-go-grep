@@ -238,7 +238,12 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				if matched {
 
 					if pattern[0] == '(' {
-						captureGroups[parenthesisStack[len(parenthesisStack)-1]] = string(text[:consumed])
+						fmt.Println(captureGroups)
+						fmt.Println(parenthesisIdx)
+						fmt.Println(parenthesisStack)
+						if len(parenthesisStack) > 0 && int(parenthesisStack[len(parenthesisStack)-1]) < len(captureGroups) {
+							captureGroups[parenthesisStack[len(parenthesisStack)-1]] = string(text[:consumed])
+						}
 						parenthesisStack = parenthesisStack[:len(parenthesisStack)-1]
 					}
 
@@ -281,7 +286,9 @@ func matchHere(text []byte, pattern string) (bool, int) {
 
 			if matched {
 				if pattern[0] == '(' {
-					captureGroups[parenthesisStack[len(parenthesisStack)-1]] = string(text[:consumed])
+					if len(parenthesisStack) > 0 && int(parenthesisStack[len(parenthesisStack)-1]) < len(captureGroups) {
+						captureGroups[parenthesisStack[len(parenthesisStack)-1]] = string(text[:consumed])
+					}
 					parenthesisStack = parenthesisStack[:len(parenthesisStack)-1]
 				}
 				matchedRest, restConsumed := matchHere(text[consumed:], pattern[lastIdx+1:])
@@ -498,8 +505,19 @@ func matchLine(line []byte, pattern string) (bool, error) {
 	// 	return bytes.ContainsAny(line, pattern), nil
 	// }
 
-	// Find the () count
-	groupCount := strings.Count(pattern, "(")
+	// Reset global variables
+	parenthesisIdx = 0
+	parenthesisStack = nil
+	backupRestOfPattern = ""
+
+	// Find the () count - we need to count only top-level parentheses
+	groupCount := 0
+	for _, c := range pattern {
+		if c == '(' {
+			groupCount++
+		}
+
+	}
 
 	captureGroups = make([]string, groupCount)
 

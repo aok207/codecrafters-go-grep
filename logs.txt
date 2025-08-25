@@ -1,738 +1,200 @@
 
 Inside of Match Here
-text: 'howwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
+text: I see 1 cat, 2 dogs and 3 cows
+pattern: I see (\d (cat|dog|cow)s?(, | and )?)+$
 
 
 Inside of Match Here
-text: howwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-
-Pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-Substr: (how+dy) (he?y) there
-lastIdx: 22
+text:  see 1 cat, 2 dogs and 3 cows
+pattern:  see (\d (cat|dog|cow)s?(, | and )?)+$
 
 
 Inside of Match Here
-text: howwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: (how+dy) (he?y) there
-
-
-Pattern: (how+dy) (he?y) there
-Substr: how+dy
-lastIdx: 7
+text: see 1 cat, 2 dogs and 3 cows
+pattern: see (\d (cat|dog|cow)s?(, | and )?)+$
 
 
 Inside of Match Here
-text: howwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: how+dy
+text: ee 1 cat, 2 dogs and 3 cows
+pattern: ee (\d (cat|dog|cow)s?(, | and )?)+$
 
 
 Inside of Match Here
-text: owwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: ow+dy
+text: e 1 cat, 2 dogs and 3 cows
+pattern: e (\d (cat|dog|cow)s?(, | and )?)+$
 
 
 Inside of Match Here
-text: wwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: w+dy
+text:  1 cat, 2 dogs and 3 cows
+pattern:  (\d (cat|dog|cow)s?(, | and )?)+$
+
+
+Inside of Match Here
+text: 1 cat, 2 dogs and 3 cows
+pattern: (\d (cat|dog|cow)s?(, | and )?)+$
+
+
+Pattern: (\d (cat|dog|cow)s?(, | and )?)+$
+Substr: \d (cat|dog|cow)s?(, | and )?
+lastIdx: 30
 
 
 Inside of Match Repetition
-text: wwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-atom: w
-pattern: dy
+text: 1 cat, 2 dogs and 3 cows
+atom: \d (cat|dog|cow)s?(, | and )?
+pattern: $
 at least one: true
 
 
 Inside of Match Here
-text: wwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: w
+text: 1 cat, 2 dogs and 3 cows
+pattern: \d (cat|dog|cow)s?(, | and )?
 
 
 Inside of Match Here
-text: wdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
+text:  cat, 2 dogs and 3 cows
+pattern:  (cat|dog|cow)s?(, | and )?
+
+
+Inside of Match Here
+text: cat, 2 dogs and 3 cows
+pattern: (cat|dog|cow)s?(, | and )?
+
+
+Pattern: (cat|dog|cow)s?(, | and )?
+Substr: cat|dog|cow
+lastIdx: 12
+
+
+Inside of Match Here
+text: cat, 2 dogs and 3 cows
+pattern: cat
+
+
+Inside of Match Here
+text: at, 2 dogs and 3 cows
+pattern: at
+
+
+Inside of Match Here
+text: t, 2 dogs and 3 cows
+pattern: t
+
+
+Inside of Match Here
+text: , 2 dogs and 3 cows
 pattern: 
 
-inside of match rep
-
-Inside of Match Here
-text: wdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: w
-
-
-Inside of Match Here
-text: dy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: 
-
-inside of match rep
-
-Inside of Match Here
-text: dy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: w
-
-matchHere returning false: literal/any char did not match
-After greedy
- (he?y) there
-After greedy
+consumed: 3
+text before: cat, 2 dogs and 3 cows
+text after: , 2 dogs and 3 cows
+pattern after lastIdx: s?(, | and )?
+[  ]
 2
+[0 1]
 
 Inside of Match Here
-text: dy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: dy
-
-
-Inside of Match Here
-text: y hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: y
+text: , 2 dogs and 3 cows
+pattern: s?(, | and )?
 
 
 Inside of Match Here
-text:  hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
+text: , 2 dogs and 3 cows
+pattern: s
+
+matchHere returning false: literal/any char did not match
+
+Inside of Match Here
+text: , 2 dogs and 3 cows
+pattern: (, | and )?
+
+
+Pattern: (, | and )?
+Substr: , | and 
+lastIdx: 9
+
+
+Inside of Match Here
+text: , 2 dogs and 3 cows
+pattern: , 
+
+
+Inside of Match Here
+text:  2 dogs and 3 cows
+pattern:  
+
+
+Inside of Match Here
+text: 2 dogs and 3 cows
 pattern: 
 
-consumed: 4
-text before: howwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-text after: dy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern after lastIdx:  (he?y) there
+consumed: 2
+text before: , 2 dogs and 3 cows
+text after: 2 dogs and 3 cows
+pattern after lastIdx: ?
+[ cat ]
+3
+[0 2]
 
 Inside of Match Here
-text: dy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern:  (he?y) there
-
-matchHere returning false: literal/any char did not match
-matchHere returning false: alternation failed
-
-Inside of Match Here
-text: howwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: owwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: wwdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: wdy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: dy hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: y hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text:  hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: hey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: ey there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: y there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text:  there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: there' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: here' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: ere' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: re' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: e' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: ' is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-
-Inside of Match Here
-text:  is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-
-Pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-Substr: (how+dy) (he?y) there
-lastIdx: 22
-
-
-Inside of Match Here
-text:  is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: (how+dy) (he?y) there
-
-
-Pattern: (how+dy) (he?y) there
-Substr: how+dy
-lastIdx: 7
-
-
-Inside of Match Here
-text:  is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: how+dy
-
-matchHere returning false: literal/any char did not match
-consumed: 0
-text before:  is made up of 'howwdy' and 'hey'. howwdy hey there
-text after:  is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern after lastIdx:  (he?y) there
-matchHere returning false: alternation failed
-
-Inside of Match Here
-text:  is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: is made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: s made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text:  made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: made up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: ade up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: de up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: e up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text:  up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: up of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: p of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text:  of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: of 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: f 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text:  'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: 'howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-
-Inside of Match Here
-text: howwdy' and 'hey'. howwdy hey there
-pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-
-Pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-Substr: (how+dy) (he?y) there
-lastIdx: 22
-
-
-Inside of Match Here
-text: howwdy' and 'hey'. howwdy hey there
-pattern: (how+dy) (he?y) there
-
-
-Pattern: (how+dy) (he?y) there
-Substr: how+dy
-lastIdx: 7
-
-
-Inside of Match Here
-text: howwdy' and 'hey'. howwdy hey there
-pattern: how+dy
-
-
-Inside of Match Here
-text: owwdy' and 'hey'. howwdy hey there
-pattern: ow+dy
-
-
-Inside of Match Here
-text: wwdy' and 'hey'. howwdy hey there
-pattern: w+dy
-
-
-Inside of Match Repetition
-text: wwdy' and 'hey'. howwdy hey there
-atom: w
-pattern: dy
-at least one: true
-
-
-Inside of Match Here
-text: wwdy' and 'hey'. howwdy hey there
-pattern: w
-
-
-Inside of Match Here
-text: wdy' and 'hey'. howwdy hey there
+text: 2 dogs and 3 cows
 pattern: 
 
 inside of match rep
 
 Inside of Match Here
-text: wdy' and 'hey'. howwdy hey there
-pattern: w
+text: 2 dogs and 3 cows
+pattern: \d (cat|dog|cow)s?(, | and )?
 
 
 Inside of Match Here
-text: dy' and 'hey'. howwdy hey there
-pattern: 
-
-inside of match rep
-
-Inside of Match Here
-text: dy' and 'hey'. howwdy hey there
-pattern: w
-
-matchHere returning false: literal/any char did not match
-After greedy
- (he?y) there
-After greedy
-2
-
-Inside of Match Here
-text: dy' and 'hey'. howwdy hey there
-pattern: dy
+text:  dogs and 3 cows
+pattern:  (cat|dog|cow)s?(, | and )?
 
 
 Inside of Match Here
-text: y' and 'hey'. howwdy hey there
-pattern: y
+text: dogs and 3 cows
+pattern: (cat|dog|cow)s?(, | and )?
+
+
+Pattern: (cat|dog|cow)s?(, | and )?
+Substr: cat|dog|cow
+lastIdx: 12
 
 
 Inside of Match Here
-text: ' and 'hey'. howwdy hey there
-pattern: 
-
-consumed: 4
-text before: howwdy' and 'hey'. howwdy hey there
-text after: dy' and 'hey'. howwdy hey there
-pattern after lastIdx:  (he?y) there
-
-Inside of Match Here
-text: dy' and 'hey'. howwdy hey there
-pattern:  (he?y) there
-
-matchHere returning false: literal/any char did not match
-matchHere returning false: alternation failed
-
-Inside of Match Here
-text: howwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: owwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: wwdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: wdy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: dy' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: y' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: ' and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-
-Inside of Match Here
-text:  and 'hey'. howwdy hey there
-pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-
-Pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-Substr: (how+dy) (he?y) there
-lastIdx: 22
-
-
-Inside of Match Here
-text:  and 'hey'. howwdy hey there
-pattern: (how+dy) (he?y) there
-
-
-Pattern: (how+dy) (he?y) there
-Substr: how+dy
-lastIdx: 7
-
-
-Inside of Match Here
-text:  and 'hey'. howwdy hey there
-pattern: how+dy
+text: dogs and 3 cows
+pattern: cat
 
 matchHere returning false: literal/any char did not match
 consumed: 0
-text before:  and 'hey'. howwdy hey there
-text after:  and 'hey'. howwdy hey there
-pattern after lastIdx:  (he?y) there
-matchHere returning false: alternation failed
+text before: dogs and 3 cows
+text after: dogs and 3 cows
+pattern after lastIdx: s?(, | and )?
 
 Inside of Match Here
-text:  and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: and 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: nd 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: d 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text:  'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: 'hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
+text: dogs and 3 cows
+pattern: dog
 
 
 Inside of Match Here
-text: hey'. howwdy hey there
-pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-
-Pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-Substr: (how+dy) (he?y) there
-lastIdx: 22
+text: ogs and 3 cows
+pattern: og
 
 
 Inside of Match Here
-text: hey'. howwdy hey there
-pattern: (how+dy) (he?y) there
-
-
-Pattern: (how+dy) (he?y) there
-Substr: how+dy
-lastIdx: 7
+text: gs and 3 cows
+pattern: g
 
 
 Inside of Match Here
-text: hey'. howwdy hey there
-pattern: how+dy
+text: s and 3 cows
+pattern: 
 
-
-Inside of Match Here
-text: ey'. howwdy hey there
-pattern: ow+dy
-
-matchHere returning false: literal/any char did not match
-consumed: 1
-text before: hey'. howwdy hey there
-text after: ey'. howwdy hey there
-pattern after lastIdx:  (he?y) there
-matchHere returning false: alternation failed
-
-Inside of Match Here
-text: hey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: ey'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: y'. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: '. howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-
-Inside of Match Here
-text: . howwdy hey there
-pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-
-Pattern: ((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-Substr: (how+dy) (he?y) there
-lastIdx: 22
-
-
-Inside of Match Here
-text: . howwdy hey there
-pattern: (how+dy) (he?y) there
-
-
-Pattern: (how+dy) (he?y) there
-Substr: how+dy
-lastIdx: 7
-
-
-Inside of Match Here
-text: . howwdy hey there
-pattern: how+dy
-
-matchHere returning false: literal/any char did not match
-consumed: 0
-text before: . howwdy hey there
-text after: . howwdy hey there
-pattern after lastIdx:  (he?y) there
-matchHere returning false: alternation failed
-
-Inside of Match Here
-text: . howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text:  howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: howwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: owwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: wwdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: wdy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: dy hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: y hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text:  hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: hey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: ey there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: y there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text:  there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: there
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: here
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: ere
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: re
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-
-Inside of Match Here
-text: e
-pattern: '((how+dy) (he?y) there)' is made up of '\2' and '\3'. \1
-
-matchHere returning false: literal/any char did not match
-ok: false
+consumed: 3
+text before: dogs and 3 cows
+text after: s and 3 cows
+pattern after lastIdx: s?(, | and )?
+[ cat , ]
+4
+[0 3]
