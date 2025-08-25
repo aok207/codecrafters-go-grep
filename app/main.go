@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"io"
 	"os"
@@ -16,20 +17,67 @@ func main() {
 
 	pattern := os.Args[2]
 
-	line, err := io.ReadAll(os.Stdin) // assume we're only dealing with a single line
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: read input text: %v\n", err)
-		os.Exit(2)
-	}
+	hasFileInput := len(os.Args) == 4
 
-	ok, err := matchLine(line, pattern)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: %v\n", err)
-		os.Exit(2)
-	}
+	if hasFileInput {
+		fileName := os.Args[3]
 
-	if !ok {
-		os.Exit(1)
+		file, err := os.Open(fileName)
+
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "error: reading file: %v\n", err)
+			os.Exit(2)
+		}
+
+		defer file.Close()
+
+		scanner := bufio.NewScanner(file)
+
+		matchCount := 0
+
+		for scanner.Scan() {
+			line := scanner.Text()
+
+			fmt.Println(line)
+			fmt.Println([]byte(line))
+
+			ok, err := matchLine([]byte(line), pattern)
+
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "error: %v\n", err)
+				os.Exit(2)
+			}
+
+			if ok {
+				matchCount++
+				fmt.Println(line)
+			}
+		}
+
+		if err := scanner.Err(); err != nil {
+			fmt.Println(err)
+		}
+
+		if matchCount == 0 {
+			os.Exit(1)
+		}
+
+	} else {
+		line, err := io.ReadAll(os.Stdin) // assume we're only dealing with a single line
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "error: read input text: %v\n", err)
+			os.Exit(2)
+		}
+
+		ok, err := matchLine(line, pattern)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+			os.Exit(2)
+		}
+
+		if !ok {
+			os.Exit(1)
+		}
 	}
 
 	// default exit code is 0 which means success
@@ -130,11 +178,11 @@ func splitAlternation(expr string) []string {
 }
 
 func matchHere(text []byte, pattern string) (bool, int) {
-	fmt.Println()
-	fmt.Println("Inside of Match Here")
-	fmt.Printf("text: %v\n", string(text))
-	fmt.Printf("pattern: %v\n", pattern)
-	fmt.Println()
+	// fmt.Println()
+	// fmt.Println("Inside of Match Here")
+	// fmt.Printf("text: %v\n", string(text))
+	// fmt.Printf("pattern: %v\n", pattern)
+	// fmt.Println()
 
 	if len(pattern) == 0 {
 		return true, 0
@@ -152,15 +200,15 @@ func matchHere(text []byte, pattern string) (bool, int) {
 
 		substr, lastIdx := bracketMatcher(pattern, 0, rune(pattern[0]))
 		if substr == "" || lastIdx+1 > len(pattern) {
-			fmt.Println("matchHere returning false: empty substr or lastIdx out of range")
+			// fmt.Println("matchHere returning false: empty substr or lastIdx out of range")
 			return false, 0
 		}
 
-		fmt.Println()
-		fmt.Printf("Pattern: %v\n", pattern)
-		fmt.Printf("Substr: %v\n", substr)
-		fmt.Printf("lastIdx: %v\n", lastIdx)
-		fmt.Println()
+		// fmt.Println()
+		// fmt.Printf("Pattern: %v\n", pattern)
+		// fmt.Printf("Substr: %v\n", substr)
+		// fmt.Printf("lastIdx: %v\n", lastIdx)
+		// fmt.Println()
 		parts := splitAlternation(substr)
 
 		if pattern[0] == '[' {
@@ -229,10 +277,10 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				matched, consumed := matchHere(text, part)
 				backupRestOfPattern = ""
 
-				fmt.Printf("consumed: %v\n", consumed)
-				fmt.Printf("text before: %v\n", string(text))
-				fmt.Printf("text after: %v\n", string(text[consumed:]))
-				fmt.Printf("pattern after lastIdx: %v\n", pattern[lastIdx+1:])
+				// fmt.Printf("consumed: %v\n", consumed)
+				// fmt.Printf("text before: %v\n", string(text))
+				// fmt.Printf("text after: %v\n", string(text[consumed:]))
+				// fmt.Printf("pattern after lastIdx: %v\n", pattern[lastIdx+1:])
 
 				finalConsumed += consumed
 				if matched {
@@ -297,13 +345,13 @@ func matchHere(text []byte, pattern string) (bool, int) {
 				}
 			}
 		}
-		fmt.Println("matchHere returning false: alternation failed")
+		// fmt.Println("matchHere returning false: alternation failed")
 		return false, 0
 	}
 
 	if len(pattern) >= 2 && pattern[0] == '\\' {
 		if len(text) == 0 {
-			fmt.Println("matchHere returning false: text empty for escape sequence")
+			// fmt.Println("matchHere returning false: text empty for escape sequence")
 			return false, 0
 		}
 
@@ -353,12 +401,12 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		// Backtrack pattern
 		if pattern[1] >= '0' && pattern[1] <= '9' {
 			idx := (pattern[1] - '0') - 1
-			fmt.Printf("idx: %v\n", idx)
-			fmt.Printf("capture groups: %v\n", captureGroups)
-			fmt.Println(pattern)
-			fmt.Println(string(text))
+			// fmt.Printf("idx: %v\n", idx)
+			// fmt.Printf("capture groups: %v\n", captureGroups)
+			// fmt.Println(pattern)
+			// fmt.Println(string(text))
 			newPattern := captureGroups[idx]
-			fmt.Printf("new pattern: %v\n", newPattern)
+			// fmt.Printf("new pattern: %v\n", newPattern)
 
 			if len(pattern) > 2 {
 				newPattern += pattern[2:]
@@ -366,7 +414,7 @@ func matchHere(text []byte, pattern string) (bool, int) {
 			return matchHere(text, newPattern)
 		}
 
-		fmt.Println("matchHere returning false: escape sequence did not match")
+		// fmt.Println("matchHere returning false: escape sequence did not match")
 		return false, 0
 	}
 
@@ -399,18 +447,18 @@ func matchHere(text []byte, pattern string) (bool, int) {
 		return true, 0
 	}
 
-	fmt.Println("matchHere returning false: literal/any char did not match")
+	// fmt.Println("matchHere returning false: literal/any char did not match")
 	return false, 0
 }
 
 func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) (bool, int) {
-	fmt.Println()
-	fmt.Println("Inside of Match Repetition")
-	fmt.Printf("text: %v\n", string(text))
-	fmt.Printf("atom: %v\n", atom)
-	fmt.Printf("pattern: %v\n", pattern)
-	fmt.Printf("at least one: %v\n", atLeastOne)
-	fmt.Println()
+	// fmt.Println()
+	// fmt.Println("Inside of Match Repetition")
+	// fmt.Printf("text: %v\n", string(text))
+	// fmt.Printf("atom: %v\n", atom)
+	// fmt.Printf("pattern: %v\n", pattern)
+	// fmt.Printf("at least one: %v\n", atLeastOne)
+	// fmt.Println()
 
 	orig := text
 	var consumedList []int
@@ -434,7 +482,7 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 
 	// Greedily consume as many atoms as possible
 	for {
-		fmt.Printf("inside of match rep\n")
+		// fmt.Printf("inside of match rep\n")
 		matched, consumed := matchHere(text, atom)
 		if !matched || consumed == 0 {
 			break
@@ -456,9 +504,9 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 		prefix[i+1] = prefix[i] + consumedList[i]
 	}
 
-	fmt.Println("After greedy")
-	fmt.Println(backupRestOfPattern)
-	fmt.Println("After greedy")
+	// fmt.Println("After greedy")
+	// fmt.Println(backupRestOfPattern)
+	// fmt.Println("After greedy")
 
 	// Try matching the rest of the pattern with backtracking
 	minReps := 0
@@ -478,7 +526,7 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 		}
 	}
 
-	fmt.Println("matchRepetition returning false: remaining pattern did not match")
+	// fmt.Println("matchRepetition returning false: remaining pattern did not match")
 	return false, 0
 }
 
