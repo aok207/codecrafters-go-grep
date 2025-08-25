@@ -10,58 +10,42 @@ import (
 
 // Usage: echo <input_text> | your_program.sh -E <pattern>
 func main() {
-	if len(os.Args) < 3 || os.Args[1] != "-E" {
-		fmt.Fprintf(os.Stderr, "usage: mygrep -E <pattern>\n")
+	if len(os.Args) < 3 || (os.Args[1] != "-E" && os.Args[1] != "-r") {
+		fmt.Fprintf(os.Stderr, "usage: mygrep -r? -E <pattern>\n")
 		os.Exit(2) // 1 means no lines were selected, >1 means error
+	}
+
+	if os.Args[1] == "r" && len(os.Args) < 5 {
+		fmt.Fprintf(os.Stderr, "error: -r flag requires a pattern and a directory\n")
+		os.Exit(2)
 	}
 
 	pattern := os.Args[2]
 
+	hasRFlag := os.Args[1] == "-r"
+
 	hasFileInput := len(os.Args) >= 4
 
 	if hasFileInput {
-		fileNames := os.Args[3:]
 
-		matchCount := 0
+		var matches int
+		var err error
 
-		for _, fileName := range fileNames {
-			file, err := os.Open(fileName)
-
-			if err != nil {
-				fmt.Fprintf(os.Stderr, "error: reading file: %v\n", err)
-				os.Exit(2)
-			}
-
-			scanner := bufio.NewScanner(file)
-
-			for scanner.Scan() {
-				line := scanner.Text()
-
-				ok, err := matchLine([]byte(line), pattern)
-
-				if err != nil {
-					fmt.Fprintf(os.Stderr, "error: %v\n", err)
-					os.Exit(2)
-				}
-
-				if ok {
-					matchCount++
-					if len(fileNames) == 1 {
-						fmt.Println(line)
-					} else {
-						fmt.Println(fileName + ":" + line)
-					}
-				}
-			}
-
-			if err := scanner.Err(); err != nil {
-				fmt.Println(err)
-			}
-
-			file.Close()
+		// directory
+		if hasRFlag {
+			pattern = os.Args[3]
+			dirName := os.Args[4]
+			matches, err = handleDir(dirName, pattern)
+		} else {
+			fileNames := os.Args[3:]
+			matches, err = handleFiles(fileNames, pattern)
 		}
 
-		if matchCount == 0 {
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+			os.Exit(2)
+		}
+		if matches == 0 {
 			os.Exit(1)
 		}
 
@@ -84,6 +68,105 @@ func main() {
 	}
 
 	// default exit code is 0 which means success
+}
+
+func handleDir(dir string, pattern string) (int, error) {
+	count, err := recurseDir(dir, pattern)
+	if err != nil {
+		return count, err
+	}
+	return count, nil
+}
+
+func recurseDir(dir string, pattern string) (int, error) {
+	entries, err := os.ReadDir(dir)
+
+	if err != nil {
+		return 0, fmt.Errorf("error: could not read directory '%s': %v", dir, err)
+	}
+
+	totalCount := 0
+	for _, entry := range entries {
+		var count int
+		var err error
+
+		if entry.IsDir() {
+			count, err = recurseDir(fmt.Sprintf("%v%v/", dir, entry.Name()), pattern)
+
+			if err != nil {
+				return totalCount, fmt.Errorf("error %w", err)
+			}
+
+		} else {
+			fileName := entry.Name()
+			count, err = readFileAndMatch(dir+fileName, pattern, func(line string) {
+				fmt.Println(dir + fileName + ":" + line)
+			})
+
+			if err != nil {
+				return totalCount, fmt.Errorf("reading file %s: %w", fileName, err)
+			}
+		}
+		totalCount += count
+	}
+
+	return totalCount, nil
+}
+
+func readFileAndMatch(fileName string, pattern string, onOk func(line string)) (int, error) {
+	file, err := os.Open(fileName)
+
+	if err != nil {
+		return 0, fmt.Errorf("reading file: %w", err)
+	}
+
+	defer file.Close()
+
+	scanner := bufio.NewScanner(file)
+	matchCount := 0
+
+	for scanner.Scan() {
+		line := scanner.Text()
+
+		ok, err := matchLine([]byte(line), pattern)
+
+		if err != nil {
+			return matchCount, err
+		}
+
+		if ok {
+			matchCount++
+			onOk(line)
+		}
+	}
+
+	if err := scanner.Err(); err != nil {
+		return matchCount, err
+	}
+
+	return matchCount, nil
+}
+
+func handleFiles(fileNames []string, pattern string) (int, error) {
+	matchCount := 0
+	multi := len(fileNames) > 1
+
+	for _, fileName := range fileNames {
+		count, err := readFileAndMatch(fileName, pattern, func(line string) {
+			if multi {
+				fmt.Println(line)
+			} else {
+				fmt.Println(fileName + ":" + line)
+			}
+		})
+		if err != nil {
+			return matchCount, fmt.Errorf("reading file %s: %w", fileName, err)
+		}
+
+		matchCount += count
+	}
+
+	return matchCount, nil
 }
 
 var captureGroups []string
