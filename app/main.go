@@ -20,39 +20,40 @@ func main() {
 	hasFileInput := len(os.Args) == 4
 
 	if hasFileInput {
-		fileName := os.Args[3]
-
-		file, err := os.Open(fileName)
-
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "error: reading file: %v\n", err)
-			os.Exit(2)
-		}
-
-		defer file.Close()
-
-		scanner := bufio.NewScanner(file)
-
+		fileNames := os.Args[3:]
 		matchCount := 0
 
-		for scanner.Scan() {
-			line := scanner.Text()
-
-			ok, err := matchLine([]byte(line), pattern)
+		for _, fileName := range fileNames {
+			file, err := os.Open(fileName)
 
 			if err != nil {
-				fmt.Fprintf(os.Stderr, "error: %v\n", err)
+				fmt.Fprintf(os.Stderr, "error: reading file: %v\n", err)
 				os.Exit(2)
 			}
 
-			if ok {
-				matchCount++
-				fmt.Println(line)
-			}
-		}
+			defer file.Close()
 
-		if err := scanner.Err(); err != nil {
-			fmt.Println(err)
+			scanner := bufio.NewScanner(file)
+
+			for scanner.Scan() {
+				line := scanner.Text()
+
+				ok, err := matchLine([]byte(line), pattern)
+
+				if err != nil {
+					fmt.Fprintf(os.Stderr, "error: %v\n", err)
+					os.Exit(2)
+				}
+
+				if ok {
+					matchCount++
+					fmt.Println(line)
+				}
+			}
+
+			if err := scanner.Err(); err != nil {
+				fmt.Println(err)
+			}
 		}
 
 		if matchCount == 0 {
