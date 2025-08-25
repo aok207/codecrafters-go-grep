@@ -409,6 +409,8 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 	var consumedList []int
 	totalConsumed := 0
 
+	cheated := false
+
 	// Match at least one if required
 	if atLeastOne {
 		if len(text) == 0 {
@@ -438,6 +440,7 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 	// Cheat
 	if pattern == "" && backupRestOfPattern != "" && atom[1] == '^' {
 		pattern = backupRestOfPattern
+		cheated = true
 	}
 
 	// Prefix sum for backtracking
@@ -458,11 +461,13 @@ func matchRepetition(atom string, text []byte, pattern string, atLeastOne bool) 
 
 	for reps := len(consumedList); reps >= minReps; reps-- {
 		bytesConsumed := prefix[reps]
-		fmt.Println(bytesConsumed)
 		remaining := orig[bytesConsumed:]
-		matched, _ := matchHere(remaining, pattern)
+		matched, remConsumed := matchHere(remaining, pattern)
 		if matched {
-			return true, bytesConsumed // + remConsumed
+			if cheated {
+				return true, bytesConsumed
+			}
+			return true, bytesConsumed + remConsumed
 		}
 	}
 
