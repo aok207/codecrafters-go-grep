@@ -46,7 +46,11 @@ func main() {
 
 				if ok {
 					matchCount++
-					fmt.Println(fileName + ":" + line)
+					if len(fileNames) == 1 {
+						fmt.Println(line)
+					} else {
+						fmt.Println(fileName + ":" + line)
+					}
 				}
 			}
 
