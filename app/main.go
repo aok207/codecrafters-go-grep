@@ -17,10 +17,11 @@ func main() {
 
 	pattern := os.Args[2]
 
-	hasFileInput := len(os.Args) == 4
+	hasFileInput := len(os.Args) >= 4
 
 	if hasFileInput {
 		fileNames := os.Args[3:]
+
 		matchCount := 0
 
 		for _, fileName := range fileNames {
@@ -30,8 +31,6 @@ func main() {
 				fmt.Fprintf(os.Stderr, "error: reading file: %v\n", err)
 				os.Exit(2)
 			}
-
-			defer file.Close()
 
 			scanner := bufio.NewScanner(file)
 
@@ -47,13 +46,15 @@ func main() {
 
 				if ok {
 					matchCount++
-					fmt.Println(line)
+					fmt.Println(fileName + ":" + line)
 				}
 			}
 
 			if err := scanner.Err(); err != nil {
 				fmt.Println(err)
 			}
+
+			file.Close()
 		}
 
 		if matchCount == 0 {
